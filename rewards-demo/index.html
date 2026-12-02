@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc Rewards - test page</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0C1E24;--m:#3D4B50;--e:#F7F4E7;--g:#7AC143;--g2:#E4F3D9;--g4:#CAE6B4;--r:#9EA5A7;--s:gotham,"Gotham HTF","Montserrat","Helvetica Neue",Arial,sans-serif;--c:gothamCondensed,"Gotham Condensed","Montserrat","Arial Narrow",sans-serif}
+html,body{margin:0;background:var(--e)}
+body{padding:0 16px}
+.rd,.rd *{box-sizing:border-box;font-family:var(--s);letter-spacing:normal;color:var(--k)}
+.rd{max-width:520px;margin:24px auto 40px;display:flex;flex-direction:column;gap:16px}
+.rd-test{background:#FFF3B3;border:1px solid var(--k);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4}
+.rd-card{background:#fff;border:1px solid var(--k);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.rd-h{margin:0;font-family:var(--c);font-weight:700;font-size:36px;line-height:1}
+.rd-lbl{font-size:17px;font-weight:700}
+.rd-row{display:flex;gap:8px;align-items:flex-end}
+.rd-in{width:100%;font-size:18px;font-weight:700;background:#fff;border:1px solid var(--k);border-radius:14px;padding:14px 18px;outline:none}
+.rd-in:focus{border-color:var(--g);box-shadow:0 0 0 3px var(--g2)}
+.rd-btn{appearance:none;border:0;border-radius:20px;background:var(--k);color:#fff !important;font-size:17px;font-weight:700;height:52px;padding:0 20px;cursor:pointer;flex-shrink:0}
+.rd-btn[disabled]{opacity:.45;cursor:default}
+.rd-btn-o{background:#fff;color:var(--k) !important;border:1px solid var(--k)}
+.rd-tot{background:var(--g);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.rd-tot span{font-size:16px;font-weight:700;text-transform:uppercase}
+.rd-tot b{font-family:var(--c);font-size:44px;line-height:1;font-weight:700}
+.rd-li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dotted var(--r);font-size:17px}
+.rd-li:last-child{border-bottom:0}
+.rd-li b{font-weight:700;font-variant-numeric:tabular-nums}
+.rd-sub{font-size:16px;color:var(--m);line-height:1.35}
+.rd-bar{height:10px;border:1px solid var(--k);border-radius:6px;background:var(--e);overflow:hidden}
+.rd-bar i{display:block;height:100%;background:var(--k)}
+.rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rd-item{appearance:none;text-align:left;background:#fff;border:1px solid var(--k);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-height:110px}
+.rd-item[aria-disabled=true]{border-color:var(--r);cursor:default}
+.rd-item[aria-disabled=true] *{color:var(--m)}
+.rd-item.rd-on{box-shadow:inset 0 0 0 2px var(--g)}
+.rd-item strong{font-size:16px;font-weight:700;line-height:1.25}
+.rd-pill{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--k);color:#fff !important;border-radius:20px;padding:3px 9px}
+.rd-err{font-size:16px;font-weight:700;color:#A3260F}
+.rd-ok{background:var(--g4)}
+.rd-code{font-size:24px;letter-spacing:.3em;text-align:center}
+.rd-col{display:flex;flex-direction:column;gap:10px}
+.rd-x[hidden],.rd-btn[hidden]{display:none !important}
+.rd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){.rd-h{font-size:32px}.rd-card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="rd">
+  <div class="rd-test"><strong>Test page.</strong> Sample data only. Try zID 1234567, 5287334, 5311982 or 5240761. Codes show on screen instead of being emailed.</div>
+
+  <section class="rd-card">
+    <h1 class="rd-h">Your points</h1>
+    <form class="rd-row" id="rd-f">
+      <div style="flex-grow:1;display:flex;flex-direction:column;gap:8px">
+        <label class="rd-lbl" for="rd-z">zID</label>
+        <input class="rd-in" id="rd-z" inputmode="numeric" autocomplete="off" placeholder="1234567">
+      </div>
+      <button class="rd-btn" type="submit">Check</button>
+    </form>
+    <p class="rd-err rd-x" id="rd-e" role="alert" hidden></p>
+  </section>
+
+  <section class="rd-card rd-x" id="rd-p" hidden aria-live="polite">
+    <span style="font-size:22px;font-weight:700" id="rd-name"></span>
+    <div class="rd-tot"><span>To spend</span><b id="rd-bal"></b></div>
+    <div class="rd-li"><span class="rd-lbl">Tier</span><b id="rd-tier"></b></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between" class="rd-sub"><span id="rd-earn"></span><span id="rd-next"></span></div>
+      <div class="rd-bar" role="progressbar" aria-label="Progress to next tier"><i id="rd-prog"></i></div>
+    </div>
+    <div id="rd-clubs"></div>
+  </section>
+
+  <section class="rd-card rd-x" id="rd-s" hidden>
+    <h2 class="rd-h" style="font-size:32px">Rewards store</h2>
+    <div class="rd-grid" id="rd-items"></div>
+  </section>
+
+  <section class="rd-card rd-x" id="rd-c" hidden>
+    <h2 class="rd-h" style="font-size:32px">Checkout</h2>
+    <div class="rd-li"><span id="rd-cname"></span><b id="rd-ccost"></b></div>
+    <div class="rd-li"><span>Left after</span><b id="rd-cafter"></b></div>
+    <button class="rd-btn" type="button" id="rd-send">Email me a code</button>
+    <div class="rd-x rd-col" id="rd-cs" hidden>
+      <p class="rd-sub" id="rd-sent" style="margin:0"></p>
+      <p class="rd-test rd-x" id="rd-mock" hidden style="margin:0"></p>
+      <label class="rd-lbl" for="rd-code">6-digit code</label>
+      <input class="rd-in rd-code" id="rd-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      <button class="rd-btn" type="button" id="rd-go">Redeem</button>
+    </div>
+    <p class="rd-err rd-x" id="rd-ce" role="alert" hidden></p>
+  </section>
+
+  <section class="rd-card rd-ok rd-x" id="rd-done" hidden aria-live="polite">
+    <h2 class="rd-h" style="font-size:32px">Done</h2>
+    <div class="rd-li"><span>Reward</span><b id="rd-dr"></b></div>
+    <div class="rd-li"><span>Reference</span><b id="rd-did"></b></div>
+    <div class="rd-li"><span>Points left</span><b id="rd-dleft"></b></div>
+    <p class="rd-sub" id="rd-dnext" style="margin:0"></p>
+    <button class="rd-btn rd-btn-o" type="button" id="rd-again">Back to the store</button>
+  </section>
+</div>
+<script>
+(function(){
+var API='https://arc-rewards-connector.clubs-9f6.workers.dev';
+var G=function(i){return document.getElementById('rd-'+i)},zid='',pick=null,person=null;
+function show(id,on){G(id).hidden=!on}
+function call(path,body){return fetch(API+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong');return j})})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(){
+  show('e',false);show('c',false);show('done',false);
+  return Promise.all([call('/person?zid='+encodeURIComponent(zid)),call('/store?zid='+encodeURIComponent(zid))]).then(function(r){
+    person=r[0];var p=person;
+    G('name').textContent='Hi '+p.firstName;G('bal').textContent=p.balance;G('tier').textContent=p.tier;
+    G('earn').textContent=p.earned+' earned this year';
+    G('next').textContent=p.nextTier?p.nextTier.name+' at '+p.nextTier.at:'Top tier';
+    var lo=[0,50,100,200,300].filter(function(t){return t<=p.earned}).pop(),hi=p.nextTier?p.nextTier.at:p.earned;
+    G('prog').style.width=(p.nextTier?Math.round((p.earned-lo)/(hi-lo)*100):100)+'%';
+    G('clubs').innerHTML=p.clubs.map(function(c){return '<div class="rd-li"><span><span class="rd-lbl">'+esc(c.name)+'</span><br><span class="rd-sub">Club points</span></span><b>'+c.balance+'</b></div>'}).join('');
+    var items=r[1].items.filter(function(i){return i.store==='Individual'});
+    G('items').innerHTML=items.map(function(i,n){var off=!i.affordable||i.soldOut;
+      return '<button type="button" class="rd-item" data-n="'+n+'" aria-disabled="'+off+'">'+(i.lowStock&&!i.soldOut?'<span class="rd-pill">Low stock</span>':'')+'<strong>'+esc(i.name)+'</strong><span>'+i.points+' pts'+(i.soldOut?', sold out':i.toGo?', '+i.toGo+' to go':'')+'</span></button>'}).join('');
+    Array.prototype.forEach.call(G('items').children,function(b){b.onclick=function(){if(b.getAttribute('aria-disabled')==='true')return;choose(items[+b.dataset.n],b)}});
+    show('p',true);show('s',true);
+  });
+}
+function choose(i,b){
+  pick=i;Array.prototype.forEach.call(G('items').children,function(x){x.classList.toggle('rd-on',x===b)});
+  G('cname').textContent=i.name;G('ccost').textContent=i.points+' pts';G('cafter').textContent=(person.balance-i.points)+' pts';
+  show('cs',false);show('ce',false);G('send').hidden=false;G('code').value='';show('c',true);G('c').scrollIntoView({behavior:'smooth',block:'start'});
+}
+G('f').onsubmit=function(e){e.preventDefault();zid=G('z').value.trim();
+  load().catch(function(err){G('e').textContent=err.message;show('e',true);show('p',false);show('s',false)})};
+G('send').onclick=function(){show('ce',false);G('send').disabled=true;
+  call('/redeem/start',{zid:zid,rewardId:pick.id}).then(function(r){
+    G('sent').textContent='Sent to '+r.to+'. It works for '+r.validMinutes+' minutes.';
+    if(r.mockCode){G('mock').textContent='Test mode code: '+r.mockCode;show('mock',true)}
+    G('send').hidden=true;show('cs',true);G('code').focus();
+  }).catch(function(err){G('ce').textContent=err.message;show('ce',true)}).then(function(){G('send').disabled=false})};
+G('go').onclick=function(){show('ce',false);G('go').disabled=true;
+  call('/redeem/confirm',{zid:zid,rewardId:pick.id,code:G('code').value.trim()}).then(function(r){
+    G('dr').textContent=r.reward;G('did').textContent=r.redemptionId;G('dleft').textContent=r.balanceAfter;
+    G('dnext').textContent=r.fulfilment==='Instant code'?'Your code is on its way to your student email.':r.fulfilment==='Collect'?'Check your email for the QR code to collect it from the Clubs desk.':'We’ll email you with the next steps.';
+    show('c',false);show('done',true);
+  }).catch(function(err){G('ce').textContent=err.message;show('ce',true)}).then(function(){G('go').disabled=false})};
+G('again').onclick=function(){show('done',false);G('s').scrollIntoView({behavior:'smooth'})};
+})();
+</script>
+<script>
+(function(){var el=document.querySelector('.rd'),last=0,t0=Date.now();function send(force){var h=Math.ceil(el.getBoundingClientRect().bottom+scrollY)+40;if(h!==last||force===true){last=h;[location.href,location.href.replace(/\/$/,'')].forEach(function(u){parent.postMessage({type:'resize-iframe',height:h,iframe_src:u},'*')})}}
+try{new ResizeObserver(send).observe(el)}catch(e){}
+new MutationObserver(function(){setTimeout(send,30)}).observe(el,{childList:true,subtree:true,attributes:true,characterData:true});
+addEventListener('load',send);document.addEventListener('load',send,true);setInterval(function(){send(Date.now()-t0<20000)},700);send()})();
+</script>
+</body>
+</html>
