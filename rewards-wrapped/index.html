@@ -81,7 +81,7 @@ html.emb body{display:block;padding:0 16px}
 html.emb .wr{height:clamp(600px,175vw,780px);margin:8px auto 24px;border-radius:28px}
 html.emb .tap{touch-action:pan-y}
 .wr:fullscreen{max-width:none;height:100%;border-radius:0;margin:0}
-.fs{background:none;border:0;color:inherit;font:800 13px/1 var(--s);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;padding:6px 8px;margin-left:auto;margin-right:4px}
+.fs{background:none;border:0;color:inherit;white-space:nowrap;font:800 13px/1 var(--s);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;padding:6px 8px;margin-left:auto;margin-right:4px}
 </style>
 </head>
 <body>
@@ -124,7 +124,8 @@ function group(g,count){return g==='Volunteer'?plural(count,'volunteer'):plural(
 function landing(msg){
   stop();
   W.className='wr';W.style.background='var(--g)';
-  W.innerHTML='<section class="sl" style="background:var(--g)">'
+  W.innerHTML=(canFs()?'<div class="top"><button class="fs" id="fs">'+(document.fullscreenElement?'Exit full screen':'Full screen')+' ⛶</button></div>':'')
+   +'<section class="sl" style="background:var(--g)">'
    +blob('var(--y)','width:340px;height:340px;right:-140px;top:-120px')
    +blob('var(--k)','width:180px;height:180px;left:-70px;bottom:-60px')
    +stk('star','float" style="right:22px;top:70px;width:96px')
@@ -139,6 +140,7 @@ function landing(msg){
    +'<p class="sm a a5">First name only, no full names. Same points data as the Points Check on the Arc website.</p></section>';
   var f=document.getElementById('f'), z=document.getElementById('z');
   f.onsubmit=function(ev){ev.preventDefault();goFull();load(z.value)};
+  var fb=document.getElementById('fs');if(fb)fb.onclick=toggleFs;
   var h=location.hash.match(/z=(z?\d{7})/i); if(h){z.value=h[1];}
 }
 
@@ -313,6 +315,7 @@ function exitFull(){try{if(document.fullscreenElement)document.exitFullscreen()}
 
 if(EMBED){
   document.documentElement.className='emb';
+  if(matchMedia('(pointer:coarse)').matches&&screen.height){W.style.height=Math.max(560,Math.min(screen.height-130,900))+'px'}
   (function(){var el=W,last=0,t0=Date.now();function send(force){var h=Math.ceil(el.getBoundingClientRect().bottom+scrollY)+40;if(h!==last||force===true){last=h;[location.href,location.href.replace(/\/$/,'')].forEach(function(u){parent.postMessage({type:'resize-iframe',height:h,iframe_src:u},'*')})}}
   try{new ResizeObserver(send).observe(el)}catch(e){}
   new MutationObserver(function(){setTimeout(send,30)}).observe(el,{childList:true,subtree:true,attributes:true,characterData:true});
