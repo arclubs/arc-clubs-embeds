@@ -182,7 +182,7 @@ var STK = {
 
 /* Demo data: open the page with #demo to preview without the backend */
 var DEMO = {ok:true,p:{year:2026,people:3912,eligible:2104,points:251340,claims:14877,activities:61,execs:1801,vols:303},
- w:{name:'Alex',g:'Exec',pts:345,n:14,u:11,top:4,gs:1801,arch:{name:'The Social Butterfly',line:'If something was on, you were there.'},
+ w:{name:'Alex',g:'Exec',pts:345,n:14,u:11,top:0.1,no1:true,gs:1801,arch:{name:'The Social Butterfly',line:'If something was on, you were there.'},
  cats:[{c:'Arc Events',s:46},{c:'Consultation & Feedback',s:31},{c:'Governance',s:23}],big:{t:'HobbyCon Club Stall',p:30},
  rare:{t:'HobbyCon Club Stall',n:23},clubs:[{n:'Ice Skating Society',t:2840,top:6},{n:'Minecraft Society',t:1190,top:31}],execPts:265,
  red:{n:3,p:230},twin:{m:87,g:'Exec',c:{n:'Chess Club',same:false},s:['HobbyCon Club Stall','Town Hall T2','International Markets'],sn:7,r:1,d:15}}};
@@ -265,10 +265,24 @@ function build(d){
     +'<p class="ti a">Your points</p><p class="big a a1 fx-slam" data-n="'+w.pts+'">0</p>'
     +'<p class="t a a2">earned across '+n(w.n)+' '+plural(w.n,'activity','activities')+'</p>'});
 
-  if(w.top) S.push({bg:'var(--p)',html:
+  if(w.no1) S.push({bg:'var(--p)',html:
+    stk('star','right:-24px;top:72px;width:180px','sp')
+    +'<p class="ti a">Your ranking</p><p class="big a a1 fx-flip">#1</p>'
+    +'<p class="t a a2">more points than every Club exec and volunteer in 2026</p>'});
+  else if(w.top) S.push({bg:'var(--p)',html:
     stk('star','right:-24px;top:72px;width:180px','sp')
     +'<p class="ti a">Your ranking</p><p class="big a a1 fx-flip">Top '+w.top+'%</p>'
     +'<p class="t a a2">of '+(w.g==='Volunteer'?'volunteers':'Club execs')+' in 2026</p>'});
+
+  /* a special thank you for the number one point earner */
+  if(w.no1) S.push({bg:'var(--y)',html:
+    blob('var(--g)','width:300px;height:300px;left:-120px;bottom:-110px')
+    +stk('spark','right:28px;top:96px;width:72px')
+    +stk('disco','right:32px;bottom:88px;width:96px')
+    +'<p class="ti a">A special thank you</p>'
+    +'<h2 class="mid pop a a1" style="font-size:clamp(56px,17cqw,88px)">Thank you, '+esc(w.name||'legend')+'</h2>'
+    +'<p class="t a a2">You are the Top Dog. We truly love and appreciate your attendance at all our events. We appreciate it so much, we\'ll be paying you for it next year xd</p>'
+    +'<p class="t a a3" style="margin-top:16px"><b>Welcome to the Arc Clubs Team! 💚</b></p>'});
 
   var bars=(w.cats||[]).map(function(c,i){return '<div><div class="bar"><span>'+esc(c.c)+'</span><span>'+c.s+'%</span></div><i class="track" style="width:'+Math.max(4,c.s)+'%;animation-delay:'+(3.2+i*.25)+'s"></i></div>'}).join('');
   S.push({bg:'var(--b)',lt:1,html:
@@ -382,7 +396,8 @@ function shareCard(){
     x.font='700 150px '+C;x.fillText('Wrapped',80,440);
     var y=600;
     row('Points earned',n(w.pts));
-    if(w.top)row('Ranking','Top '+w.top+'% of '+(w.g==='Volunteer'?'volunteers':'execs'));
+    if(w.no1)row('Ranking','#1 point earner of 2026');
+    else if(w.top)row('Ranking','Top '+w.top+'% of '+(w.g==='Volunteer'?'volunteers':'execs'));
     row('Rewards personality',w.arch.name);
     if(w.big&&w.big.p>=BIG_WIN_MIN)row('Biggest win',w.big.t+'  +'+w.big.p);
     if(w.twin)row('Rewards Twin',w.twin.m+'% match');
