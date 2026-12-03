@@ -4,95 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rewards Wrapped 2026 | Arc Clubs</title>
-<meta name="description" content="Your 2026 Arc Clubs & Volunteering Rewards, wrapped.">
-<meta property="og:title" content="Your 2026 Rewards Wrapped">
-<meta property="og:description" content="Every event, every training, every shift. See what your year looked like.">
+<meta name="description" content="Your 2026 Arc Clubs & Volunteering Rewards, wrapped">
+<meta property="og:title" content="Your Rewards Wrapped">
+<meta property="og:description" content="Let's see what your 2026 looked like">
 <meta name="theme-color" content="#0C1E24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#7AC143;--k:#0C1E24;--e:#F7F4E7;--b:#1B89C6;--y:#FFD100;--o:#F49121;--p:#F1B0C3;--m:#3D4B50;
---s:gotham,"Gotham HTF","Montserrat","Helvetica Neue",Arial,sans-serif;--c:gothamCondensed,"Gotham Condensed","Barlow Condensed","Arial Narrow",sans-serif}
+:root{--g:#7AC143;--k:#0C1E24;--e:#F7F4E7;--b:#1B89C6;--y:#FFD100;--o:#F49121;--p:#F1B0C3;
+--s:gotham,"Gotham HTF","Montserrat","Helvetica Neue",Arial,sans-serif;--c:gothamCondensed,"Gotham Condensed","Barlow Condensed","Arial Narrow",sans-serif;
+--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0;letter-spacing:normal}
 html,body{height:100%;background:var(--k);color:var(--k);font-family:var(--s);-webkit-tap-highlight-color:transparent}
-body{display:flex;justify-content:center;overflow:hidden}
-.wr{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;overflow:hidden;background:var(--g)}
-@media (min-width:600px){.wr{height:min(100dvh,900px);margin:auto;border-radius:28px}}
-.sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:84px 28px 56px;overflow:hidden;transition:background .5s}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+/* the story frame: full screen on phones, a 9:16 phone on desktop */
+.stage{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.wr{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--g);container-type:inline-size}
+@media (min-width:600px){.wr{width:min(480px,calc((100dvh - 48px)*.5625));height:min(calc(100dvh - 48px),860px);border-radius:28px}}
+.stage:fullscreen{background:var(--k)}
+.stage:fullscreen .wr{height:100%!important;width:min(100%,calc(100vh*.5625));max-width:none;margin:0;border-radius:0}
+
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:88px 28px 56px;overflow:hidden}
 .sl>*{position:relative;z-index:2}
-.k{font:800 14px/1.3 var(--s);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
-.h{font:800 34px/1.08 var(--s);margin-bottom:16px}
-.big{font:800 clamp(84px,30vw,150px)/.88 var(--c);letter-spacing:-.01em;margin:4px 0 14px;white-space:nowrap}
-.mid{font:800 clamp(44px,13vw,64px)/.95 var(--c);margin:4px 0 16px;text-transform:uppercase}
-.t{font:500 19px/1.4 var(--s);max-width:30ch}
-.t b{font-weight:800}
-.sm{font:500 15px/1.4 var(--s);opacity:.8;margin-top:18px}
-.pill{display:inline-block;font:800 14px/1 var(--s);text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;border-radius:20px;background:var(--k);color:#fff;margin-top:18px;align-self:flex-start}
-.bars{margin-top:22px;display:grid;gap:12px}
-.bar{font:700 15px/1.2 var(--s)}
-.bar i{display:block;height:14px;border-radius:7px;background:currentColor;margin-top:6px;transform-origin:left;animation:grow .9s .4s cubic-bezier(.2,.8,.2,1) backwards}
-.list{list-style:none;margin-top:14px;display:grid;gap:10px}
+.ti{font:700 24px/1.2 var(--s);margin-bottom:12px}
+.big{font:700 clamp(80px,30cqw,148px)/.88 var(--c);margin:4px 0 16px;white-space:nowrap}
+.mid{font:700 clamp(44px,13cqw,64px)/.95 var(--c);margin:4px 0 16px}
+.t{font:500 20px/1.4 var(--s);max-width:28ch}
+.t b{font-weight:700}
+.sm{font:500 16px/1.4 var(--s);opacity:.8;margin-top:16px}
+.bars{margin-top:24px;display:grid;gap:12px}
+.bar{font:700 16px/1.2 var(--s);display:flex;justify-content:space-between;gap:12px}
+.bar span:last-child{font-variant-numeric:tabular-nums}
+.bar+i,.bar i{display:block}
+.track{height:12px;border-radius:6px;background:currentColor;margin-top:8px;transform-origin:left;animation:grow .5s var(--ease) backwards}
+.list{list-style:none;margin-top:12px;display:grid;gap:8px}
 .list li{font:700 18px/1.25 var(--s);padding:12px 16px;border:2px solid currentColor;border-radius:16px}
-/* decoration */
-.blob{position:absolute;border-radius:50%;z-index:1;opacity:.95}
-.stk{position:absolute;z-index:1;pointer-events:none;width:110px;height:auto}
-/* progress + nav */
-.pg{position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:14px 14px 0;z-index:5}
+.blob{position:absolute;border-radius:50%;z-index:1}
+.stk{position:absolute;z-index:1;pointer-events:none;width:104px;height:auto;transform:rotate(8deg)}
+
+/* top bar: progress, label, controls */
+.pg{position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:16px 16px 0;z-index:5}
 .pg span{flex:1;height:4px;border-radius:2px;background:rgba(12,30,36,.22);overflow:hidden}
 .pg span i{display:block;height:100%;width:0;background:var(--k)}
 .lt .pg span{background:rgba(255,255,255,.3)}.lt .pg span i{background:#fff}
-.top{position:absolute;top:28px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5;font:800 13px/1 var(--s);text-transform:uppercase;letter-spacing:.08em}
+.top{position:absolute;top:32px;left:16px;right:12px;display:flex;align-items:center;gap:8px;z-index:6;font:700 14px/1 var(--s)}
 .lt .top{color:#fff}
-.x{background:none;border:0;color:inherit;font:800 26px/1 var(--s);cursor:pointer;padding:4px 8px}
-.tap{position:absolute;top:60px;bottom:0;z-index:3;background:none;border:0;cursor:pointer}
-.tap.l{left:0;width:30%}.tap.r{right:0;width:70%}
-.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:700 13px/1 var(--s);opacity:.6;z-index:2}
-/* landing */
-.in{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-.in input{flex:1 1 180px;min-width:0;font:800 20px/1 var(--s);padding:16px 18px;border:2px solid var(--k);border-radius:16px;background:#fff;color:var(--k);outline:none}
-.in input:focus{box-shadow:0 0 0 4px rgba(12,30,36,.18)}
-.btn{font:800 16px/1 var(--s);text-transform:uppercase;letter-spacing:.06em;padding:18px 22px;border-radius:16px;border:2px solid var(--k);background:var(--k);color:#fff;cursor:pointer}
+.top .lb{margin-right:auto}
+.ib{background:none;border:0;color:inherit;font:700 14px/1 var(--s);cursor:pointer;padding:8px;border-radius:8px}
+.ib:focus-visible,.btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.x{font-size:24px;padding:4px 8px}
+.ps{display:none;font:700 12px/1 var(--s);padding:8px 12px;border-radius:12px;background:var(--k);color:#fff}
+.lt .ps{background:#fff;color:var(--k)}
+.paused .ps{display:inline-block}
+.tap{position:absolute;top:64px;bottom:0;z-index:3;background:none;border:0;cursor:pointer}
+.tap.l{left:0;width:30%}.tap.m{left:30%;width:40%}.tap.r{right:0;width:30%}
+.hint{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:500 14px/1 var(--s);opacity:.7;z-index:2}
+.lt .hint{color:#fff}
+
+/* first screen */
+.in{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.in input{flex:1 1 176px;min-width:0;font:700 20px/1 var(--s);padding:16px;border:2px solid var(--k);border-radius:16px;background:#fff;color:var(--k);outline:none}
+.in input:focus{box-shadow:0 0 0 4px rgba(12,30,36,.2)}
+.btn{font:700 16px/1 var(--s);padding:18px 24px;border-radius:16px;border:2px solid var(--k);background:var(--k);color:#fff;cursor:pointer;text-decoration:none;transition:transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
 .btn.o{background:transparent;color:inherit;border-color:currentColor}
 .btn:disabled{opacity:.6;cursor:wait}
-.err{font:700 16px/1.4 var(--s);margin-top:16px;min-height:22px}
+.err{font:700 16px/1.4 var(--s);margin-top:16px;min-height:24px;max-width:32ch}
 .err a{color:inherit}
+
 /* share */
-.shr{justify-content:flex-start;padding-top:76px;padding-bottom:20px;color:#fff}
-.card{height:min(58%,460px);width:auto;max-width:100%;aspect-ratio:9/16;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);align-self:center;background:var(--g)}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.shr{justify-content:flex-start;padding-top:80px;padding-bottom:20px;color:#fff;align-items:center;text-align:center}
+.card{height:min(58%,460px);width:auto;max-width:100%;aspect-ratio:9/16;border-radius:16px;background:var(--g)}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .acts .btn{padding:14px 16px;font-size:14px}
+.acts .btn.g{background:var(--g);color:var(--k);border-color:var(--g)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* motion */
-.a{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}
-.a1{animation-delay:.15s}.a2{animation-delay:.45s}.a3{animation-delay:.8s}.a4{animation-delay:1.15s}.a5{animation-delay:1.5s}
-.pop{animation:pop .8s cubic-bezier(.2,1.4,.4,1) .6s backwards}
-.spin{animation:spin 18s linear infinite}
-.float{animation:float 6s ease-in-out infinite}
-@keyframes up{from{opacity:0;transform:translateY(28px)}}
-@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+
+/* motion: one entrance, one easing curve */
+.a{animation:up .45s var(--ease) backwards}
+.a1{animation-delay:.08s}.a2{animation-delay:.2s}.a3{animation-delay:.32s}.a4{animation-delay:.44s}.a5{animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
 @keyframes grow{from{transform:scaleX(0)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 /* inside the Arc website: the story sits in the page as a phone-shaped card */
 html.emb,html.emb body{height:auto;background:transparent;overflow:visible}
 html.emb body{display:block;padding:0 16px}
-html.emb .wr{height:clamp(600px,175vw,780px);margin:8px auto 24px;border-radius:28px}
+html.emb .stage{height:auto}
+html.emb .stage:fullscreen{height:100%;align-items:center}
+html.emb .wr{width:100%;max-width:480px;height:clamp(600px,175vw,780px);margin:8px auto 24px;border-radius:28px}
 html.emb .tap{touch-action:pan-y}
-.wr:fullscreen{max-width:none;height:100%;border-radius:0;margin:0}
-.fs{background:none;border:0;color:inherit;white-space:nowrap;font:800 13px/1 var(--s);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;padding:6px 8px;margin-left:auto;margin-right:4px}
+html.emb .stage{display:none}
+html.emb.open .stage{display:flex}
+html.emb.open .cta{display:none}
+.cta{display:none;position:relative;overflow:hidden;max-width:1200px;margin:16px auto 24px;background:var(--g);border-radius:24px;padding:36px 40px;align-items:center;gap:24px 40px;justify-content:space-between}
+.cta>div,.cta>form{position:relative;z-index:2}
+.cta .blob{z-index:0}
+.cta .cstk{position:absolute;z-index:1;pointer-events:none;height:auto}
+.cta .c1{width:84px;right:440px;top:18px;transform:rotate(-10deg);animation:bob 5s ease-in-out infinite}
+.cta .c2{width:44px;left:46%;bottom:18px;animation:bob 4s ease-in-out -1.5s infinite}
+.spk{position:absolute;z-index:1;width:24px;height:24px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
+.spk.y{background:var(--y)}.spk.k{background:var(--k)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1) rotate(20deg)}}
+html.emb .cta{display:flex}
+.cta-t{font:700 56px/.95 var(--c);margin-bottom:12px}
+.cta p{font:500 17px/1.4 var(--s);max-width:46ch}
+.cta .in{margin-top:0;flex:0 1 380px;flex-wrap:nowrap}
+.cta .in input{font-size:18px;padding:12px 16px;border-width:1px;border-radius:12px}
+.cta .in input:focus{border-color:var(--g);box-shadow:0 0 0 3px #E4F3D9}
+.cta .btn{padding:14px 20px;border-radius:12px}
+.cta .err{margin-top:12px;font-size:15px;min-height:0}
+.cta .err:empty{display:none}
+@media (max-width:760px){.cta{flex-direction:column;align-items:stretch;padding:28px 24px 24px;border-radius:20px}.cta .in{flex:1 1 auto}.cta-t{font-size:44px;max-width:8ch}.cta .c1{right:20px;top:20px;width:72px}.cta .c2{left:auto;right:36px;top:108px;bottom:auto}}
 </style>
 </head>
 <body>
-<main class="wr" id="wr" aria-live="polite"></main>
-
+<div class="cta" id="cta">
+  <i class="blob" style="background:var(--y);width:300px;height:300px;right:-90px;top:-150px"></i>
+  <img class="cstk c1" alt="" aria-hidden="true" src="https://cdn.sanity.io/images/n0r2xokl/production/b1ec244423ba9c6768882442bf326974194f8546-857x855.png?w=200" onerror="this.remove()">
+  <img class="cstk c2" alt="" aria-hidden="true" src="https://cdn.sanity.io/images/n0r2xokl/production/4828db6d4e97846d5a4f666645c70519e34e5f5a-310x338.png?w=120" onerror="this.remove()">
+  <i class="spk" style="left:38%;top:22px"></i><i class="spk y" style="left:52%;top:46px;width:18px;height:18px;animation-delay:-.8s"></i>
+  <i class="spk" style="right:120px;bottom:20px;width:16px;height:16px;animation-delay:-1.6s"></i><i class="spk k" style="left:30%;bottom:26px;width:16px;height:16px;animation-delay:-1.1s"></i>
+  <i class="spk y" style="right:26px;bottom:30px;animation-delay:-.4s"></i>
+  <div><h2 class="cta-t">Your Rewards Wrapped</h2><p>Let's see what your 2026 looked like with Arc Clubs &amp; Volunteering</p>
+  <p class="err" id="ce" role="alert"></p></div>
+  <form class="in" id="cf"><label class="sr" for="cz">Your zID</label>
+    <input id="cz" inputmode="numeric" autocomplete="off" placeholder="z1234567" maxlength="9">
+    <button class="btn" id="cgo">Unwrap</button></form>
+</div>
+<div class="stage" id="stage"><main class="wr" id="wr" aria-live="polite"></main></div>
 
 <script>
 /* ===== Settings ===== */
 var API = 'https://script.google.com/macros/s/AKfycbz0bj_IwrivE6kqgVf84e5KWm7JzuAoD-JDlNuFvggxe3XWEimnBXcX40bwSWSWVOyeGA/exec';   // the deployed Wrapped2026.gs web app
-var SLIDE_MS = 6500;                    // auto-advance time per slide
-var STORE_URL = 'https://www.arc.unsw.edu.au/rewards';
+var SLIDE_MS = 9000;                    // auto-advance time per slide
+var BIG_WIN_MIN = 11;                   // hide "Your biggest win" at 10 points or less
+var EARN_URL = 'https://www.arc.unsw.edu.au/rewards';
 var CDN = 'https://cdn.sanity.io/images/n0r2xokl/production/';
 var STK = {
   coin: 'd709c9bbf30711e4ff4786b9e70222fff321c8bb-966x881.png',
@@ -105,160 +155,190 @@ var STK = {
 };
 
 /* Demo data: open the page with #demo to preview without the backend */
-var DEMO = {ok:true,p:{year:2026,people:3912,eligible:2104,points:251340,claims:14877,activities:61,topActivity:{t:'Clubs Chat T1',n:612},execs:1801,vols:303},
+var DEMO = {ok:true,p:{year:2026,people:3912,eligible:2104,points:251340,claims:14877,activities:61,execs:1801,vols:303},
  w:{name:'Alex',g:'Exec',pts:345,n:14,u:11,top:4,gs:1801,arch:{name:'The Social Butterfly',line:'If something was on, you were there.'},
- cats:[{c:'Arc Events',s:46},{c:'Consultation & Feedback',s:31},{c:'Governance',s:23}],big:{t:'Josh Farr 3 Trainings',p:50},
+ cats:[{c:'Arc Events',s:46},{c:'Consultation & Feedback',s:31},{c:'Governance',s:23}],big:{t:'HobbyCon Club Stall',p:30},
  rare:{t:'HobbyCon Club Stall',n:23},clubs:[{n:'Ice Skating Society',t:2840,top:6},{n:'Minecraft Society',t:1190,top:31}],execPts:265,
- red:{n:3,p:230},twin:{m:87,g:'Exec',s:['HobbyCon Club Stall','Town Hall T2','International Markets'],sn:7,r:1,d:15}}};
+ red:{n:3,p:230},twin:{m:87,g:'Exec',c:{n:'Chess Club',same:false},s:['HobbyCon Club Stall','Town Hall T2','International Markets'],sn:7,r:1,d:15}}};
 
 /* ===== Helpers ===== */
-var W = document.getElementById('wr'), slides = [], cur = 0, timer = null, t0 = 0, held = 0, paused = false, data = null;
+var W = document.getElementById('wr'), ST = document.getElementById('stage');
+var slides = [], cur = 0, timer = null, held = 0, holding = false, paused = false, data = null;
+var EMBED = false; try { EMBED = window.self !== window.top } catch (e) { EMBED = true }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function n(x){return Number(x||0).toLocaleString('en-AU')}
-function stk(k,css){return '<img class="stk '+(css||'')+'" alt="" aria-hidden="true" src="'+CDN+STK[k]+'?w=260" onerror="this.remove()">'}
-function blob(c,css){return '<i class="blob" style="background:'+c+';'+css+'"></i>'}
+function stk(k,pos){return '<img class="stk" alt="" aria-hidden="true" style="'+pos+'" src="'+CDN+STK[k]+'?w=260" onerror="this.remove()">'}
+function blob(c,pos){return '<i class="blob" style="background:'+c+';'+pos+'"></i>'}
 function plural(x,one,many){return x===1?one:(many||one+'s')}
-function group(g,count){return g==='Volunteer'?plural(count,'volunteer'):plural(count,'exec')}
 
-/* ===== Landing ===== */
+/* ===== Full screen ===== */
+function canFs(){var el=ST;return !!(document.fullscreenEnabled&&(el.requestFullscreen||el.webkitRequestFullscreen))}
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function toggleFs(){
+  if(isFs()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return}
+  try{var r=(ST.requestFullscreen||ST.webkitRequestFullscreen).call(ST);if(r&&r.catch)r.catch(function(){})}catch(e){}
+}
+function fsBtn(){return canFs()?'<button class="ib" id="fs">'+(isFs()?'Exit full screen':'Full screen')+'</button>':''}
+document.addEventListener('fullscreenchange',function(){var b=document.getElementById('fs');if(b)b.textContent=isFs()?'Exit full screen':'Full screen'});
+
+/* ===== First screen ===== */
 function landing(msg){
-  stop();
+  stop();slides=[];
   W.className='wr';W.style.background='var(--g)';
-  W.innerHTML=(canFs()?'<div class="top"><button class="fs" id="fs">'+(document.fullscreenElement?'Exit full screen':'Full screen')+' ⛶</button></div>':'')
+  W.innerHTML='<div class="top"><span class="lb"></span>'+fsBtn()+'</div>'
    +'<section class="sl" style="background:var(--g)">'
-   +blob('var(--y)','width:340px;height:340px;right:-140px;top:-120px')
-   +blob('var(--k)','width:180px;height:180px;left:-70px;bottom:-60px')
-   +stk('star','float" style="right:22px;top:70px;width:96px')
-   +stk('disco','float" style="left:26px;bottom:60px;width:84px;animation-delay:-3s')
-   +'<p class="k a">Arc Clubs &amp; Volunteering Rewards</p>'
-   +'<h1 class="mid a a1" style="font-size:clamp(58px,17vw,84px)">Your 2026, Wrapped</h1>'
-   +'<p class="t a a2">Every event, every consult, every shift. Let\'s see what your year looked like.</p>'
+   +blob('var(--y)','width:320px;height:320px;right:-136px;top:-120px')
+   +stk('star','right:24px;top:84px;width:88px')
+   +'<p class="ti a">Arc Clubs &amp; Volunteering</p>'
+   +'<h1 class="mid a a1" style="font-size:clamp(60px,18cqw,88px)">Your Rewards Wrapped</h1>'
+   +'<p class="t a a2">Let\'s see what your 2026 looked like</p>'
    +'<form class="in a a3" id="f"><label class="sr" for="z">Your zID</label>'
    +'<input id="z" inputmode="numeric" autocomplete="off" placeholder="z1234567" maxlength="9">'
    +'<button class="btn" id="go">Unwrap</button></form>'
-   +'<p class="err a a4" id="e" role="alert">'+(msg||'')+'</p>'
-   +'<p class="sm a a5">First name only, no full names. Same points data as the Points Check on the Arc website.</p></section>';
-  var f=document.getElementById('f'), z=document.getElementById('z');
-  f.onsubmit=function(ev){ev.preventDefault();goFull();load(z.value)};
-  var fb=document.getElementById('fs');if(fb)fb.onclick=toggleFs;
-  var h=location.hash.match(/z=(z?\d{7})/i); if(h){z.value=h[1];}
+   +'<p class="err a a4" id="e" role="alert">'+(msg||'')+'</p></section>';
+  var f=document.getElementById('f'),z=document.getElementById('z'),fb=document.getElementById('fs');
+  f.onsubmit=function(ev){ev.preventDefault();load(z.value)};
+  if(fb)fb.onclick=toggleFs;
+  var h=location.hash.match(/z=(z?\d{7})/i);if(h)z.value=h[1];
 }
 
 function load(raw){
-  var e=document.getElementById('e'), b=document.getElementById('go');
+  var e=document.getElementById('e'),b=document.getElementById('go');
   var z=String(raw||'').trim().replace(/^z/i,'');
-  if(!/^\d{7}$/.test(z)){e.textContent='That doesn\'t look like a zID. It\'s 7 digits, with or without the z.';return}
+  if(!/^\d{7}$/.test(z)){e.textContent='That doesn\'t look like a zID. It\'s 7 digits, with or without the z';return}
   b.disabled=true;b.textContent='Unwrapping...';e.textContent='';
   fetch(API+'?zid='+z).then(function(r){return r.json()}).then(function(d){
     if(d.ok){data=d;build(d);return}
     b.disabled=false;b.textContent='Unwrap';
-    if(d.reason==='online') e.innerHTML='Hey '+esc(d.name||'there')+'! Your 2026 points came from online training, so there\'s no Wrapped for you this year. Get to an event, a consult or a volunteer shift in 2027 and you\'ll be in the next one 💚';
-    else if(d.reason==='none') e.innerHTML='We couldn\'t find any 2026 points for that zID. Double-check it, or <a href="'+STORE_URL+'" target="_blank" rel="noopener">see how to earn in 2027</a>.';
-    else e.textContent='Something went wrong on our end. Try again in a minute.'+(d.error?' ('+d.error+')':'');
-  }).catch(function(){b.disabled=false;b.textContent='Unwrap';e.textContent='Couldn\'t reach Wrapped. Check your connection and try again.'});
+    if(d.reason==='online')e.innerHTML='Hey '+esc(d.name||'there')+', your 2026 points came from online training, so there\'s no Wrapped this year. Get along to an event, consult or volunteer shift in 2027 to be in the next one';
+    else if(d.reason==='none')e.innerHTML='No 2026 points found for that zID. Double-check it, or <a href="'+EARN_URL+'" target="_blank" rel="noopener">see how points are earned in 2027</a>';
+    else e.textContent='Something went wrong on our end. Try again in a minute'+(d.error?' ('+d.error+')':'');
+  }).catch(function(){b.disabled=false;b.textContent='Unwrap';e.textContent='Wrapped couldn\'t load. Check your connection and try again'});
 }
 
 /* ===== Slides ===== */
 function build(d){
   var w=d.w,p=d.p||{},S=[];
-  S.push({bg:'var(--g)',html:
-    blob('var(--y)','width:300px;height:300px;right:-110px;top:-80px')
-    +stk('spark','pop" style="right:40px;top:120px;width:70px')
-    +'<p class="k a">Rewards Wrapped 2026</p><h2 class="mid a a1" style="font-size:clamp(64px,19vw,96px)">Hey '+esc(w.name||'you')+' 👋</h2>'
-    +'<p class="t a a2">2026 was a massive year for Clubs. You were part of it.</p><p class="t a a3" style="margin-top:12px"><b>Let\'s unwrap yours.</b></p>'});
+
+  S.push({bg:'var(--g)',hint:1,html:
+    blob('var(--y)','width:280px;height:280px;right:-110px;top:-80px')
+    +stk('spark','right:36px;top:112px;width:64px')
+    +'<h2 class="mid a" style="font-size:clamp(60px,19cqw,96px)">'+esc(w.name?w.name+'\'s':'Your')+' 2026</h2>'
+    +'<p class="t a a1">Here\'s how it went</p>'});
+
   if(p.points) S.push({bg:'var(--k)',lt:1,html:
-    blob('var(--g)','width:240px;height:240px;left:-90px;bottom:-70px')
-    +stk('rocket','float" style="right:24px;top:96px;width:92px')
-    +'<p class="k a" style="color:var(--g)">First, the big picture</p><p class="t a a1" style="color:#fff">This year, Club execs and volunteers earned</p>'
-    +'<p class="big a a2" style="color:var(--g)" data-n="'+p.points+'">0</p>'
-    +'<p class="t a a3" style="color:#fff">points across <b>'+n(p.activities)+'</b> activities. '+(p.topActivity?'The most popular? <b>'+esc(p.topActivity.t)+'</b>.':'')+'</p>'});
+    blob('var(--g)','width:240px;height:240px;left:-96px;bottom:-72px')
+    +stk('rocket','right:24px;top:100px;width:88px')
+    +'<p class="ti a" style="color:#fff">2026 across Arc Clubs</p>'
+    +'<p class="big a a1" style="color:var(--g)" data-n="'+p.points+'">0</p>'
+    +'<p class="t a a2" style="color:#fff">points earned by Club execs and volunteers</p>'});
+
   S.push({bg:'var(--y)',html:
-    blob('var(--o)','width:260px;height:260px;right:-100px;bottom:-90px')
-    +'<p class="k a">Your year in points</p><p class="t a a1">You earned</p><p class="big a a2" data-n="'+w.pts+'">0</p>'
-    +'<p class="t a a3"><b>points</b> from '+n(w.n)+' '+plural(w.n,'activity','activities')+(w.u!==w.n?', <b>'+n(w.u)+'</b> of them different':'')+'.</p>'});
+    blob('var(--o)','width:260px;height:260px;right:-100px;bottom:-88px')
+    +'<p class="ti a">Your points</p><p class="big a a1" data-n="'+w.pts+'">0</p>'
+    +'<p class="t a a2">earned across '+n(w.n)+' '+plural(w.n,'activity','activities')+(w.u!==w.n?', '+n(w.u)+' of them different':'')+'</p>'});
+
   if(w.top) S.push({bg:'var(--p)',html:
-    stk('star','spin" style="right:-30px;top:60px;width:200px;opacity:.9')
-    +'<p class="k a">How you stack up</p><p class="t a a1">That puts you in the</p><p class="big a a2 pop">Top '+w.top+'%</p>'
-    +'<p class="t a a3">of '+(w.g==='Volunteer'?'volunteers':'Club execs')+' who earned points this year.'+(w.top<=5?' <b>Elite stuff.</b>':'')+'</p>'});
-  var bars=(w.cats||[]).map(function(c,i){return '<div class="bar">'+esc(c.c)+' · '+c.s+'%<i style="width:'+Math.max(6,c.s)+'%;animation-delay:'+(1+i*.2)+'s"></i></div>'}).join('');
+    stk('star','right:-24px;top:72px;width:180px')
+    +'<p class="ti a">Your ranking</p><p class="big a a1">Top '+w.top+'%</p>'
+    +'<p class="t a a2">of '+(w.g==='Volunteer'?'volunteers':'Club execs')+' in 2026</p>'});
+
+  var bars=(w.cats||[]).map(function(c,i){return '<div><div class="bar"><span>'+esc(c.c)+'</span><span>'+c.s+'%</span></div><i class="track" style="width:'+Math.max(4,c.s)+'%;animation-delay:'+(.5+i*.12)+'s"></i></div>'}).join('');
   S.push({bg:'var(--b)',lt:1,html:
-    blob('var(--y)','width:200px;height:200px;right:-70px;top:-50px')
-    +stk('disco','float" style="right:22px;top:80px;width:96px')
-    +'<p class="k a" style="color:#fff">Your Rewards personality</p><p class="t a a1" style="color:#fff">Based on what you got up to, you\'re...</p>'
-    +'<h2 class="mid a a2 pop" style="color:var(--y)">'+esc(w.arch.name)+'</h2><p class="t a a3" style="color:#fff">'+esc(w.arch.line)+'</p>'
-    +(bars?'<div class="bars a a4" style="color:#fff">'+bars+'</div>':'')});
-  if(w.big) S.push({bg:'var(--o)',html:
-    stk('coin','pop" style="right:22px;top:84px;width:100px')
-    +'<p class="k a">Your biggest single win</p><h2 class="h a a1" style="font-size:30px;max-width:16ch">'+esc(w.big.t)+'</h2>'
-    +'<p class="big a a2">+'+n(w.big.p)+'</p><p class="t a a3"><b>points</b> in one go. Worth it.</p>'});
+    blob('var(--y)','width:200px;height:200px;right:-72px;top:-48px')
+    +stk('disco','right:24px;top:96px;width:88px')
+    +'<p class="ti a" style="color:#fff">Your Rewards personality</p>'
+    +'<h2 class="mid a a1" style="color:var(--y)">'+esc(w.arch.name)+'</h2><p class="t a a2" style="color:#fff">'+esc(w.arch.line)+'</p>'
+    +(bars?'<div class="bars a a3" style="color:#fff">'+bars+'</div>':'')});
+
+  if(w.big&&w.big.p>=BIG_WIN_MIN) S.push({bg:'var(--o)',html:
+    stk('coin','right:24px;top:96px;width:96px')
+    +'<p class="ti a">Your biggest win</p><p class="big a a1">+'+n(w.big.p)+'</p>'
+    +'<p class="t a a2">points from <b>'+esc(w.big.t)+'</b></p>'});
+
   if(w.rare) S.push({bg:'var(--e)',html:
     blob('var(--g)','width:280px;height:280px;left:-120px;top:-100px')
-    +stk('camera','float" style="right:24px;bottom:70px;width:92px')
-    +'<p class="k a">Rare find</p>'
-    +(w.rare.n<=1?'<p class="t a a1">You were the <b>only one</b> to earn points for</p>':'<p class="t a a1">Only</p><p class="big a a2" style="color:var(--g)">'+n(w.rare.n)+'</p><p class="t a a2">people earned points for</p>')
-    +'<h2 class="h a a3" style="margin-top:10px">'+esc(w.rare.t)+'</h2><p class="t a a4">'+(w.rare.n>1?'And you were one of them. ':'')+'Original.</p>'});
+    +stk('camera','right:24px;bottom:72px;width:88px')
+    +'<p class="ti a">A rare one</p>'
+    +(w.rare.n<=1
+      ?'<p class="big a a1" style="color:var(--g)">Only you</p><p class="t a a2">earned points for <b>'+esc(w.rare.t)+'</b></p>'
+      :'<p class="big a a1" style="color:var(--g)">'+n(w.rare.n)+'</p><p class="t a a2">people earned points for <b>'+esc(w.rare.t)+'</b>, you included</p>')});
+
   var c=(w.clubs||[])[0];
   if(c && w.g!=='Volunteer') S.push({bg:'var(--g)',html:
-    blob('var(--k)','width:220px;height:220px;right:-80px;bottom:-60px')
-    +'<p class="k a">Your Club</p><h2 class="mid a a1" style="font-size:clamp(40px,11vw,56px)">'+esc(c.n)+'</h2>'
-    +'<p class="t a a2">earned</p><p class="big a a2" data-n="'+c.t+'">0</p><p class="t a a3"><b>points</b> this year'+(c.top<=50?', putting it in the <b>top '+c.top+'%</b> of Clubs':'')+'.</p>'
-    +(w.execPts?'<p class="pill a a4">Your '+n(w.execPts)+' points helped get it there</p>':'')
-    +(w.clubs.length>1?'<p class="sm a a5">Plus '+w.clubs.slice(1).map(function(x){return esc(x.n)}).join(' and ')+'. You were busy.</p>':'')});
-  if(w.red && w.red.p>0) S.push({bg:'var(--k)',lt:1,html:
-    stk('dots','spin" style="right:-20px;top:70px;width:150px')
-    +'<p class="k a" style="color:var(--g)">Treat yourself</p><p class="t a a1" style="color:#fff">You cashed in</p>'
-    +'<p class="big a a2" style="color:var(--g)" data-n="'+w.red.p+'">0</p>'
-    +'<p class="t a a3" style="color:#fff">points'+(w.red.n?' on <b>'+w.red.n+' '+plural(w.red.n,'reward')+'</b>':' in the Rewards Store')+'. You earned every one.</p>'});
-  if(w.twin){var t=w.twin; S.push({bg:'var(--p)',html:
-    blob('var(--b)','width:150px;height:150px;right:-40px;bottom:40px')+blob('var(--o)','width:150px;height:150px;right:50px;bottom:-50px;mix-blend-mode:multiply')
-    +'<p class="k a">Meet your Rewards Twin 👯</p><p class="t a a1">Somewhere out there is '+(t.g==='Volunteer'?'a volunteer':'an exec')+' whose year looked a lot like yours.</p>'
-    +'<p class="big a a2 pop">'+t.m+'%</p><p class="t a a2"><b>match</b>'+(t.d===0?', and you earned the exact same points':t.d<=20?', and you finished within '+t.d+' points of each other':'')+'.</p>'
-    +'<p class="k a a3" style="margin:18px 0 0">You both did</p><ul class="list a a4">'+t.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
-    +(t.sn>t.s.length?'<p class="sm a a5">plus '+(t.sn-t.s.length)+' more'+(t.r?', and you claimed the same reward':'')+'.</p>':(t.r?'<p class="sm a a5">You even claimed the same reward.</p>':''))
-    +'<p class="sm a a5" style="margin-top:8px">Who are they? We\'ll never tell. You might have already met 👀</p>'});}
+    blob('var(--k)','width:220px;height:220px;right:-80px;bottom:-64px')
+    +'<p class="ti a">'+esc(c.n)+'</p><p class="big a a1" data-n="'+c.t+'">0</p>'
+    +'<p class="t a a2">points earned by your Club in 2026'+(c.top<=50?', ranked in the <b>top '+c.top+'%</b> of Clubs':'')+'</p>'
+    +(w.execPts?'<p class="sm a a3" style="opacity:1"><b>'+n(w.execPts)+'</b> of those points came from you</p>':'')
+    +(w.clubs.length>1?'<p class="sm a a4">Also counted towards '+w.clubs.slice(1).map(function(x){return esc(x.n)}).join(' and ')+'</p>':'')});
+
+  if(w.red&&w.red.p>0) S.push({bg:'var(--k)',lt:1,html:
+    stk('dots','right:-16px;top:80px;width:140px')
+    +'<p class="ti a" style="color:#fff">Rewards claimed</p>'
+    +'<p class="big a a1" style="color:var(--g)" data-n="'+w.red.p+'">0</p>'
+    +'<p class="t a a2" style="color:#fff">points spent'+(w.red.n?' on '+w.red.n+' '+plural(w.red.n,'reward'):' in the Rewards Store')+'</p>'});
+
+  if(w.twin){var t=w.twin,who=t.g==='Volunteer'?'volunteer':'exec',cl=t.c&&t.c.n;
+    var match=cl?(t.c.same?'match with another '+who+' in <b>'+esc(cl)+'</b>':'match with '+(who==='exec'?'an':'a')+' '+who+' from <b>'+esc(cl)+'</b>')
+                :'match with '+(who==='exec'?'an':'a')+' '+who;
+    S.push({bg:'var(--p)',html:
+    blob('var(--b)','width:160px;height:160px;right:-48px;bottom:32px')
+    +'<p class="ti a">Your Rewards Twin</p><p class="big a a1">'+t.m+'%</p>'
+    +'<p class="t a a2">'+match+'</p>'
+    +'<p class="sm a a3" style="opacity:1;font-weight:700">Points earned by both of you for</p><ul class="list a a3">'+t.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
+    +(t.sn>t.s.length?'<p class="sm a a4">plus '+(t.sn-t.s.length)+' more'+(t.r?', and the same reward claimed':'')+'</p>':(t.r?'<p class="sm a a4">The same reward was claimed too</p>':''))
+    +'<p class="sm a a5">Who? That stays a secret</p>'});}
+
   S.push({bg:'var(--k)',lt:1,share:1,html:
-    '<p class="k a" style="color:var(--g);text-align:center">That\'s a wrap, '+esc(w.name||'legend')+' 💚</p>'
+    '<p class="ti a" style="color:#fff">That\'s a wrap, '+esc(w.name||'legend')+'</p>'
     +'<img class="card a a1" id="cardimg" alt="Your Rewards Wrapped 2026 summary card">'
-    +'<div class="acts a a2"><a class="btn" id="dl" download="arc-rewards-wrapped-2026.png" style="background:var(--g);color:var(--k);border-color:var(--g);text-decoration:none">Save image</a>'
+    +'<div class="acts a a2"><a class="btn g" id="dl" download="arc-rewards-wrapped-2026.png">Save image</a>'
     +'<button class="btn o" id="sh" hidden>Share</button><button class="btn o" id="rp">Replay</button></div>'
-    +'<p class="sm a a3" style="color:#fff;text-align:center">Post it to your story and tag <b>@arcclubleaders</b>. On iPhone, press and hold the card to save it.</p>'});
-  slides=S;cur=0;show(0);
+    +'<p class="sm a a3">Tag @ArcClubLeaders in your story</p>'
+    +'<p class="sm a a3" style="margin-top:4px">On iPhone, press and hold the card to save it</p>'});
+
+  slides=S;cur=0;paused=false;show(0);
 }
 
 function show(i){
   stop();cur=Math.max(0,Math.min(i,slides.length-1));var s=slides[cur];
-  W.className='wr'+(s.lt?' lt':'');W.style.background=s.bg;
+  W.className='wr'+(s.lt?' lt':'')+(paused?' paused':'');W.style.background=s.bg;
   var pg='<div class="pg">'+slides.map(function(_,k){return '<span><i style="width:'+(k<cur?100:0)+'%"></i></span>'}).join('')+'</div>';
-  W.innerHTML=pg+'<div class="top"><span>Rewards Wrapped</span>'+(canFs()?'<button class="fs" id="fs">'+(document.fullscreenElement?'Exit full screen':'Full screen')+'</button>':'')+'<button class="x" id="cl" aria-label="Close">×</button></div>'
+  W.innerHTML=pg+'<div class="top"><span class="lb">Rewards Wrapped</span><span class="ps">Paused</span>'+fsBtn()
+   +'<button class="ib x" id="cl" aria-label="Close">×</button></div>'
    +'<section class="sl'+(s.share?' shr':'')+'" style="background:'+s.bg+'">'+s.html+'</section>'
-   +(s.share?'':'<button class="tap l" aria-label="Previous"></button><button class="tap r" aria-label="Next"></button><p class="hint"'+(s.lt?' style="color:#fff"':'')+'>Tap to continue</p>');
-  document.getElementById('cl').onclick=function(){exitFull();landing()};
+   +(s.share?'':'<button class="tap l" aria-label="Previous"></button><button class="tap m" aria-label="Pause or play"></button><button class="tap r" aria-label="Next"></button>'
+   +(s.hint?'<p class="hint">Tap right for next, middle to pause</p>':''));
+  document.getElementById('cl').onclick=closeStory;
   var fb=document.getElementById('fs');if(fb)fb.onclick=toggleFs;
   W.querySelectorAll('.big').forEach(function(el){fitBig(el,el.hasAttribute('data-n')?n(el.getAttribute('data-n')):el.textContent)});
   W.querySelectorAll('[data-n]').forEach(count);
   if(s.share){shareCard();return}
-  var l=W.querySelector('.tap.l'),r=W.querySelector('.tap.r');
-  [l,r].forEach(function(b,k){
-    b.onpointerdown=function(){held=Date.now();paused=true};
-    b.onpointerup=function(){paused=false;if(Date.now()-held<250)show(cur+(k?1:-1))};
-    b.onpointerleave=function(){paused=false};b.onpointercancel=function(){paused=false};
+
+  /* left = back, middle = pause/play, right = next; holding anywhere pauses while held */
+  [['l',-1],['m',0],['r',1]].forEach(function(z){
+    var b=W.querySelector('.tap.'+z[0]);
+    b.onpointerdown=function(){held=Date.now();holding=true};
+    b.onpointerup=function(){holding=false;if(Date.now()-held<250){if(z[1])show(cur+z[1]);else setPaused(!paused)}};
+    b.onpointerleave=b.onpointercancel=function(){holding=false};
   });
-  t0=Date.now();var bar=W.querySelectorAll('.pg i')[cur],acc=0,last=Date.now();
-  timer=setInterval(function(){var now=Date.now();if(!paused)acc+=now-last;last=now;
+  var bar=W.querySelectorAll('.pg i')[cur],acc=0,last=Date.now();
+  timer=setInterval(function(){var now=Date.now();if(!paused&&!holding)acc+=now-last;last=now;
     bar.style.width=Math.min(100,acc/SLIDE_MS*100)+'%';if(acc>=SLIDE_MS)show(cur+1)},50);
 }
+function setPaused(v){paused=v;W.classList.toggle('paused',v)}
 function stop(){if(timer)clearInterval(timer);timer=null}
 document.addEventListener('keydown',function(e){if(!slides.length||!document.querySelector('.pg'))return;
-  if(e.key==='ArrowRight'||e.key===' ')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+  if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);else if(e.key===' '){e.preventDefault();setPaused(!paused)}});
 
 function fitBig(el,txt){var keep=el.textContent;el.textContent=txt;el.style.fontSize='';
   var max=el.parentNode.clientWidth-56,fs=parseFloat(getComputedStyle(el).fontSize);
   while(el.scrollWidth>max&&fs>40){fs-=4;el.style.fontSize=fs+'px'}el.textContent=keep}
 function count(el){
-  var target=Number(el.getAttribute('data-n'))||0,st=null,dur=1400,delay=500;
+  var target=Number(el.getAttribute('data-n'))||0,st=null,dur=1200;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=n(target);return}
   setTimeout(function(){requestAnimationFrame(function f(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/dur);
-    el.textContent=n(Math.round(target*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})},delay);
+    el.textContent=n(Math.round(target*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})},300);
 }
 
 /* ===== Share card (drawn on a canvas, 1080 x 1920) ===== */
@@ -270,58 +350,71 @@ function shareCard(){
     x.fillStyle='#7AC143';x.fillRect(0,0,1080,1920);
     circle(x,980,140,300,'#FFD100');circle(x,1080,1900,230,'#0C1E24');circle(x,1060,1650,90,'#F1B0C3');circle(x,960,1720,55,'#1B89C6');
     x.fillStyle='#0C1E24';x.textBaseline='alphabetic';
-    x.font='800 40px '+S;x.fillText('ARC CLUBS & VOLUNTEERING REWARDS',80,150);
-    x.font='800 150px '+C;fit(x,(w.name?w.name.toUpperCase()+'\'S':'MY')+' 2026',80,300,920,150,C);
-    x.font='800 150px '+C;x.fillText('WRAPPED',80,440);
+    x.font='700 40px '+S;x.fillText('Arc Clubs & Volunteering Rewards',80,150);
+    fit(x,(w.name?w.name+'\'s':'My')+' 2026',80,300,820,150,C);
+    x.font='700 150px '+C;x.fillText('Wrapped',80,440);
     var y=600;
-    row('POINTS EARNED',n(w.pts));
-    if(w.top)row('RANKING','TOP '+w.top+'% OF '+(w.g==='Volunteer'?'VOLUNTEERS':'EXECS'));
-    row('REWARDS PERSONALITY',w.arch.name.toUpperCase());
-    if(w.big)row('BIGGEST WIN',w.big.t.toUpperCase()+'  +'+w.big.p);
-    if(w.twin)row('REWARDS TWIN',w.twin.m+'% MATCH');
-    else row('ACTIVITIES',String(w.n));
-    x.fillStyle='#0C1E24';x.font='800 40px '+S;x.fillText('@ARCCLUBLEADERS',80,1820);
-    function row(label,val){x.fillStyle='#0C1E24';x.font='800 34px '+S;x.fillText(label,80,y);
+    row('Points earned',n(w.pts));
+    if(w.top)row('Ranking','Top '+w.top+'% of '+(w.g==='Volunteer'?'volunteers':'execs'));
+    row('Rewards personality',w.arch.name);
+    if(w.big&&w.big.p>=BIG_WIN_MIN)row('Biggest win',w.big.t+'  +'+w.big.p);
+    if(w.twin)row('Rewards Twin',w.twin.m+'% match');
+    else row('Activities',String(w.n));
+    x.fillStyle='#0C1E24';x.font='700 40px '+S;x.fillText('@ArcClubLeaders',80,1820);
+    function row(label,val){x.fillStyle='#0C1E24';x.font='700 34px '+S;x.fillText(label,80,y);
       fit(x,val,80,y+100,920,96,C);x.fillRect(80,y+140,920,4);y+=220}
     var url=cv.toDataURL('image/png');
     var img=document.getElementById('cardimg'),dl=document.getElementById('dl'),sh=document.getElementById('sh');
     if(!img)return;img.src=url;dl.href=url;
-    document.getElementById('rp').onclick=function(){show(0)};
+    document.getElementById('rp').onclick=function(){paused=false;show(0)};
     cv.toBlob(function(b){
       var file;try{file=new File([b],'arc-rewards-wrapped-2026.png',{type:'image/png'})}catch(e){return}
       if(!EMBED&&navigator.canShare&&navigator.canShare({files:[file]})){sh.hidden=false;
         sh.onclick=function(){navigator.share({files:[file],title:'My 2026 Rewards Wrapped'}).catch(function(){})}}
     });
   };
-  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('800 100px "Barlow Condensed"'),document.fonts.load('800 40px Montserrat')]).then(draw,draw)}else draw();
+  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('700 100px "Barlow Condensed"'),document.fonts.load('700 40px Montserrat')]).then(draw,draw)}else draw();
 }
 function circle(x,cx,cy,r,c){x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()}
-function fit(x,txt,px,py,max,size,font){var s=size;x.font='800 '+s+'px '+font;
-  while(x.measureText(txt).width>max&&s>40){s-=4;x.font='800 '+s+'px '+font}
+function fit(x,txt,px,py,max,size,font){var s=size;x.font='700 '+s+'px '+font;
+  while(x.measureText(txt).width>max&&s>40){s-=4;x.font='700 '+s+'px '+font}
   if(x.measureText(txt).width>max){while(txt.length>3&&x.measureText(txt+'...').width>max)txt=txt.slice(0,-1);txt+='...'}
   x.fillText(txt,px,py)}
 
+/* ===== Inside the Arc website: wide CTA first, story after Unwrap ===== */
+function ctaErr(msg){document.documentElement.classList.remove('open');if(isFs())toggleFs();
+  var e=document.getElementById('ce');e.innerHTML=msg||'';var b=document.getElementById('cgo');b.disabled=false;b.textContent='Unwrap'}
+function ctaStart(raw){
+  var z=String(raw||'').trim().replace(/^z/i,'');
+  if(!/^\d{7}$/.test(z)){ctaErr('That doesn\'t look like a zID. It\'s 7 digits, with or without the z');return}
+  document.getElementById('ce').textContent='';
+  document.documentElement.classList.add('open');
+  if(canFs())toggleFs();                       /* must happen inside the tap, before the data loads */
+  stop();slides=[];W.className='wr';W.style.background='var(--g)';
+  W.innerHTML='<section class="sl" style="background:var(--g)"><p class="mid">Unwrapping...</p></section>';
+  fetch(API+'?zid='+z).then(function(r){return r.json()}).then(function(d){
+    if(d.ok){data=d;build(d);return}
+    if(d.reason==='online')ctaErr('Hey '+esc(d.name||'there')+', your 2026 points came from online training, so there\'s no Wrapped this year. Get along to an event, consult or volunteer shift in 2027 to be in the next one');
+    else if(d.reason==='none')ctaErr('No 2026 points found for that zID. Double-check it, or <a href="'+EARN_URL+'" target="_blank" rel="noopener">see how points are earned in 2027</a>');
+    else ctaErr('Something went wrong on our end. Try again in a minute'+(d.error?' ('+esc(d.error)+')':''));
+  }).catch(function(){ctaErr('Wrapped couldn\'t load. Check your connection and try again')});
+}
+function closeStory(){if(isFs())toggleFs();if(EMBED){stop();document.documentElement.classList.remove('open');var b=document.getElementById('cgo');b.disabled=false;b.textContent='Unwrap'}else landing()}
+
 /* ===== Start ===== */
-var EMBED=false;try{EMBED=window.self!==window.top}catch(e){EMBED=true}
-
-/* Full screen on phones (Android, desktop touch). iPhone Safari ignores this,
-   Inside the Arc website, a Full screen button appears where the browser allows it. */
-function goFull(){if(EMBED)return;var d=document.documentElement;if(!matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;
-  try{var r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(function(){})}catch(e){}}
-function canFs(){return EMBED&&!!(document.fullscreenEnabled&&W.requestFullscreen)}
-function toggleFs(){if(document.fullscreenElement){exitFull()}else{try{var r=W.requestFullscreen();if(r&&r.catch)r.catch(function(){})}catch(e){}}}
-document.addEventListener('fullscreenchange',function(){var fb=document.getElementById('fs');if(fb)fb.textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
-function exitFull(){try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
-
 if(EMBED){
   document.documentElement.className='emb';
   if(matchMedia('(pointer:coarse)').matches&&screen.height){W.style.height=Math.max(560,Math.min(screen.height-130,900))+'px'}
-  (function(){var el=W,last=0,t0=Date.now();function send(force){var h=Math.ceil(el.getBoundingClientRect().bottom+scrollY)+40;if(h!==last||force===true){last=h;[location.href,location.href.replace(/\/$/,'')].forEach(function(u){parent.postMessage({type:'resize-iframe',height:h,iframe_src:u},'*')})}}
-  try{new ResizeObserver(send).observe(el)}catch(e){}
-  new MutationObserver(function(){setTimeout(send,30)}).observe(el,{childList:true,subtree:true,attributes:true,characterData:true});
+  document.getElementById('cf').onsubmit=function(ev){ev.preventDefault();var b=document.getElementById('cgo');b.disabled=true;b.textContent='Unwrapping...';ctaStart(document.getElementById('cz').value)};
+  /* leaving full screen on desktop/Android keeps the story open in the page */
+  (function(){var last=0,t0=Date.now();function vis(){return document.documentElement.classList.contains('open')?ST:document.getElementById('cta')}
+  function send(force){var r=vis().getBoundingClientRect(),h=Math.ceil(r.bottom+scrollY)+(document.documentElement.classList.contains('open')?40:24);if(h!==last||force===true){last=h;[location.href,location.href.replace(/\/$/,'')].forEach(function(u){parent.postMessage({type:'resize-iframe',height:h,iframe_src:u},'*')})}}
+  try{new ResizeObserver(function(){send()}).observe(document.body)}catch(e){}
+  new MutationObserver(function(){setTimeout(send,30)}).observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});
   addEventListener('load',send);document.addEventListener('load',send,true);setInterval(function(){send(Date.now()-t0<20000)},700);send()})();
 }
-if(/demo/.test(location.hash)){data=DEMO;build(DEMO)}
+if(/demo/.test(location.hash)){if(EMBED)document.documentElement.classList.add('open');data=DEMO;build(DEMO)}
+else if(EMBED){var hz0=location.hash.match(/z=(z?\d{7})/i);if(hz0)document.getElementById('cz').value=hz0[1]}
 else{landing();var hz=location.hash.match(/z=(z?\d{7})/i);if(hz&&/go/.test(location.hash))load(hz[1])}
 </script>
 </body>
