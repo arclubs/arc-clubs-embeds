@@ -155,16 +155,49 @@ max-width:none;margin:40px 0 32px;color:var(--k);font-family:var(--s);font-size:
 
 }
 @media (prefers-reduced-motion:reduce){.rhg-z,.rhg-wk{animation:none}}
+@page{size:A4;margin:12mm}
 @media print{
-body{padding:0}
-.rhg{margin:0;max-width:none;font-size:12px}
-.rhg-card{border:0;padding:0}
-.rhg-stk,.rhg-noprint,.rhg-x,.rhg-add,.rhg-acts,.rhg-btn{display:none!important}
-.rhg-pr{display:block;margin:0 0 12px}
-.rhg-pr b{display:block;font-size:20px}
-.rhg-wk{animation:none}
-.rhg-res,.rhg details,.rhg-step,.rhg-line{break-inside:avoid}
+html,body{width:auto!important;margin:0!important;padding:0!important;background:#fff}
+.rhg{margin:0!important;width:100%;max-width:182mm!important;padding:0 1mm;font-size:11px}
+.rhg *{max-width:100%}
+.rhg-card{border:0;padding:0;border-radius:0}
+.rhg-stk,.rhg-noprint,.rhg-x,.rhg-add,.rhg-acts,.rhg-btn,.rhg-top,.rhg-tnr,.rhg-wg,.rhg-ok,.rhg-sw small,.rhg-desc,.rhg-orange,.rhg-help{display:none!important}
+.rhg-sw:has(input:not(:checked)){display:none!important}
+.rhg-pr{display:block;margin:0 0 8px}
+.rhg-pr b{display:block;font-size:16px}
+.rhg-pr span{font-size:11px}
+.rhg-wk{animation:none;font-size:11px;padding:4px 8px}
+.rhg-sum{gap:6px;margin:0 0 6px}.rhg-t{padding:6px 10px;border-radius:8px}.rhg-tl{font-size:9px}.rhg-tv{font-size:18px}.rhg-tn{font-size:9px}
+.rhg-step{margin:10px 0 6px;padding-top:8px}.rhg-n{width:22px;height:22px;font-size:11px}.rhg-sh{font-size:13px}
+.rhg-grid{grid-template-columns:1fr 1fr!important;gap:6px 12px}
+.rhg-f{gap:3px}
+.rhg-lb{font-size:11px}.rhg-hint{font-size:10px}
+.rhg-in,.rhg-sel select{min-height:0;padding:4px 8px;font-size:11px;border-radius:6px;text-overflow:clip}
+.rhg-cur .rhg-in{padding-left:18px}.rhg-cur::before{left:8px;font-size:11px}
 .rhg-sel::after{display:none}
+.rhg-nl{font-size:11px;padding:2px 0 2px 8px}.rhg-nl .rhg-err{font-size:11px}
+.rhg-hrs{padding:6px 10px;border-radius:8px}.rhg-hrs b{font-size:12px}.rhg-cap{font-size:9px}
+.rhg-sw{padding:5px 10px;border-radius:8px}.rhg-sw span b{font-size:11px}.rhg-sw i{transform:scale(.6);margin:-6px -10px}
+.rhg-pk,.rhg-box{font-size:10px;padding:5px 8px;border-radius:6px}
+.rhg-line{grid-template-columns:1fr 2fr 60px;gap:6px;padding:6px;border-radius:8px}
+.rhg-line.rhg-xr{grid-template-columns:3fr 60px}
+.rhg-lines{gap:6px}
+.rhg details{border-radius:8px;padding:0 10px}
+.rhg summary{padding:5px 0;font-size:11px}.rhg summary::after{content:""}
+.rhg-db{padding:0 0 6px}
+.rhg-more{margin-top:10px}.rhg-more.rhg-empty{display:none!important}
+.rhg-res{padding:10px 12px;margin-top:12px;border-radius:10px}
+.rhg-res h3{font-size:12px;margin:8px 0 6px}
+.rhg-warn{padding:6px 10px;border-radius:8px}.rhg-warn li{font-size:10px}
+.rhg-bar{height:10px}
+.rhg-bd{gap:5px}.rhg-bd summary span small{font-size:9px}
+.rhg-row{padding:3px 0;font-size:10px}.rhg-row b{font-size:11px}
+.rhg-why{font-size:9.5px;padding:5px 8px;margin-top:5px}
+.rhg-lr{padding:4px 0}.rhg-lr span,.rhg-lr b{font-size:11px}
+.rhg-tot{padding:6px 12px;margin-top:8px;border-radius:8px}.rhg-tot span{font-size:10px}.rhg-tot b{font-size:22px}
+.rhg-fine{font-size:9px}
+.rhg-row,.rhg-why,.rhg-line,.rhg-sw,.rhg-f,.rhg-tot,.rhg-lr,.rhg-sum,.rhg-step,.rhg-hrs{break-inside:avoid}
+.rhg-step{break-after:avoid}
 .rhg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -410,6 +443,7 @@ function read(){var s=ST;s.name=G('name').value;s.date=G('date').value;s.att=num
 
 function cls(el,c,on){el.classList[on?'add':'remove'](c)}
 function draw(){var s=ST,r=calc(s),nb=r.notice,st=s.name||'Your event';
+  G('exd').classList.toggle('rhg-empty',!(s.items.some(function(l){return l.item&&l.qty>0})||s.extras.some(function(e){return e.cost>0})));
   G('v1').textContent=hx(r.totalWithout);G('v2').textContent=hx(r.totalWith);G('v3').textContent=hx(r.grant);
   G('r1').textContent=hx(r.totalWithout);G('r2').textContent='− '+hx(r.grant);G('r3').textContent=hx(r.totalWith);
   G('prl').textContent=st+(s.date?' · '+s.date.split('-').reverse().join('/'):'')+' · '+r.venue.name+' · '+s.att+' attendees · Printed '+new Date().toLocaleDateString('en-AU');
