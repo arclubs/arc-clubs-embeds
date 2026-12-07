@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roundhouse Grant Cost Calculator | Arc Clubs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Roundhouse Grant Cost Calculator. Hosted page for the Rubric Embed module.
+     Prices and rules load from rates.json in this folder (made by the Rules and Rates workbook, Publish tab). -->
+<style>
+html,body{margin:0;background:transparent}
+body{padding:0 16px}
+.rhg{--s:gotham,"Gotham HTF","Gotham","Montserrat","Helvetica Neue",Arial,sans-serif;--c:gothamCondensed,"Gotham Condensed","Gotham HTF","Montserrat","Arial Narrow",sans-serif;--k:#0C1E24;--e:#F7F4E7;--g:#7AC143;--g2:#E4F3D9;--m:#3D4B50;--r:#C62828;--rb:#FDECEC;--o:#F49121;--ob:#FEF0E0;--b:#1B89C6;--bb:#E3F1F9;
+max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-size:var(--font-size-base,17px);line-height:1.45}
+.rhg *{box-sizing:border-box;letter-spacing:normal;font-family:var(--s)}
+.rhg [hidden]{display:none!important}
+.rhg-card{position:relative;background:#fff;border:1px solid var(--k);border-radius:40px;padding:32px}
+.rhg-stk{position:absolute;display:block;pointer-events:none;height:auto}
+.rhg-s1{width:92px;top:-38px;right:28px;transform:rotate(9deg)}
+.rhg-s2{width:54px;top:-26px;right:-12px}
+.rhg-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.rhg-t{background:var(--e);border-radius:16px;padding:12px 14px;min-width:0}
+.rhg-t.rhg-tg{background:var(--g)}
+.rhg-tl{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.rhg-tv{display:block;font-family:var(--c);font-weight:700;font-size:30px;line-height:1.1}
+.rhg-tn{display:block;font-size:13px;color:var(--k)}
+.rhg-fine{font-size:14px;line-height:1.4;color:var(--m);margin:0 0 6px}
+.rhg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 22px}
+.rhg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--k);background:#fff;color:var(--k);border-radius:20px;padding:10px 18px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-decoration:none;line-height:1.2}
+.rhg-btn:hover{background:var(--k);color:#fff}
+.rhg-btn.rhg-dk{background:var(--k);color:#fff}
+.rhg-btn.rhg-dk:hover{background:#26363b}
+.rhg-btn:disabled{opacity:.4;cursor:not-allowed;background:#fff;color:var(--k)}
+.rhg-btn:focus-visible,.rhg-sw input:focus-visible+i,.rhg summary:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.rhg-step{display:flex;align-items:center;gap:12px;margin:30px 0 16px;padding-top:24px;border-top:1px dotted #9EA5A7}
+.rhg-step:first-of-type{border-top:0;padding-top:0}
+.rhg-n{display:inline-flex;width:34px;height:34px;flex:none;border-radius:50%;background:var(--k);color:#fff;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.rhg-sh{font-size:var(--font-size-base,17px);font-weight:700;margin:0}
+.rhg-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.rhg-full{grid-column:1/-1}
+.rhg-f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rhg-lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:var(--font-size-base,17px);font-weight:700}
+.rhg-hint{font-size:14px;font-weight:400;color:var(--m);text-align:right}
+.rhg-help{font-size:16px;line-height:1.35;color:var(--m);margin:0}
+.rhg-in,.rhg-sel select{width:100%;background:#fff;border:1px solid var(--k);border-radius:14px;padding:14px 18px;font-size:18px;font-weight:700;color:var(--k);font-family:var(--s);-webkit-appearance:none;appearance:none;min-height:54px}
+.rhg-in::-webkit-inner-spin-button,.rhg-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rhg-in[type=number]{-moz-appearance:textfield}
+.rhg-in:focus,.rhg-sel select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px var(--g2)}
+.rhg-in:disabled,.rhg-sel select:disabled{background:#F2F2EF;color:#7B8588;border-color:#9EA5A7}
+.rhg-sel{position:relative}
+.rhg-sel::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid var(--k);border-bottom:2px solid var(--k);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.rhg-sel select{padding-right:46px}
+.rhg-cur{position:relative}
+.rhg-cur::before{content:"$";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;pointer-events:none}
+.rhg-cur .rhg-in{padding-left:34px}
+.rhg-bad{border:2px solid var(--r)!important}
+.rhg-err{font-size:16px;font-weight:700;color:var(--r);margin:0}
+.rhg-box{border-radius:16px;padding:16px 18px;font-size:16px;line-height:1.4;background:var(--bb);border:1px solid var(--b)}
+.rhg-box.rhg-late{background:var(--rb);border:2px solid var(--r)}
+.rhg-box b{font-weight:700}
+.rhg-box ul{margin:6px 0 0;padding-left:20px}
+.rhg-box li{margin:2px 0;font-size:16px}
+.rhg-cap{display:block;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.rhg-note{font-size:14px;font-weight:700;line-height:1.4;border-radius:10px;padding:8px 10px;margin:0;background:var(--bb)}
+.rhg-note.rhg-nb{background:var(--rb);color:var(--r)}
+.rhg-wk{border:2px solid var(--o);background:var(--ob);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.35;animation:rhg-p 1.6s ease-in-out infinite}
+@keyframes rhg-p{0%,100%{opacity:1}50%{opacity:.6}}
+.rhg-hrs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--e);border-radius:16px;padding:14px 16px}
+.rhg-hrs b{display:block;font-size:18px;font-weight:700}
+.rhg-sw{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--k);border-radius:16px;padding:14px 16px;cursor:pointer}
+.rhg-sw span b{display:block;font-size:var(--font-size-base,17px);font-weight:700}
+.rhg-sw span small{display:block;font-size:16px;color:var(--m);line-height:1.35}
+.rhg-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.rhg-sw i{flex:none;position:relative;width:52px;height:30px;border-radius:15px;background:#C9CDCE;transition:background .2s}
+.rhg-sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.rhg-sw input:checked+i{background:var(--g)}
+.rhg-sw input:checked+i::after{transform:translateX(22px)}
+.rhg-pk{background:#FCEFF3;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.35;margin:0}
+.rhg-orange{font-size:14px;font-weight:700;color:#B3600A;margin:0}
+.rhg-line.rhg-xr{grid-template-columns:2.4fr 110px 54px}
+.rhg-line{display:grid;grid-template-columns:1fr 1.4fr 110px 54px;gap:12px;align-items:end;border:1px solid #E3E0D3;border-radius:16px;padding:14px}
+.rhg-lines{display:flex;flex-direction:column;gap:12px}
+.rhg-x{width:54px;height:54px;border-radius:14px;border:1px solid var(--k);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--k)}
+.rhg-x:disabled{opacity:.35;cursor:not-allowed}
+.rhg-desc{font-size:14px;color:var(--m);line-height:1.35;grid-column:1/-1;margin:0}
+.rhg-add{width:100%;border-style:dashed;margin-top:12px}
+.rhg details{border:1px solid var(--k);border-radius:16px;padding:0 16px;background:#fff}
+.rhg summary{cursor:pointer;list-style:none;padding:14px 0;font-size:var(--font-size-base,17px);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rhg summary::-webkit-details-marker{display:none}
+.rhg summary::after{content:"+";font-size:22px;font-weight:400}
+.rhg details[open]>summary::after{content:"–"}
+.rhg-db{padding:0 0 16px}
+.rhg-res{background:var(--e);border-radius:20px;padding:26px;margin-top:30px}
+.rhg-res h3{font-size:var(--font-size-base,17px);font-weight:700;margin:22px 0 10px}
+.rhg-res h3:first-child{margin-top:0}
+.rhg-warn{background:var(--ob);border:2px solid var(--o);border-radius:16px;padding:14px 16px}
+.rhg-warn ul{margin:6px 0 0;padding-left:20px}
+.rhg-warn li{font-size:16px;line-height:1.35;margin:3px 0}
+.rhg-ok{background:#fff;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.4}
+.rhg-bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#fff}
+.rhg-bar i{display:block;height:100%}
+.rhg-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px}
+.rhg-lg{display:flex;justify-content:space-between;gap:8px;font-size:16px}
+.rhg-lg span{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}
+.rhg-lg em{font-style:normal;color:var(--m);white-space:nowrap}
+.rhg-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(12,30,36,.25)}
+.rhg-bd{display:flex;flex-direction:column;gap:10px}
+.rhg-bd summary span small{display:block;font-size:14px;font-weight:400;color:var(--m)}
+.rhg-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px dotted #9EA5A7;font-size:16px;line-height:1.35}
+.rhg-row b{font-size:18px;font-weight:700;white-space:nowrap}
+.rhg-why{border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:16px;line-height:1.35}
+.rhg-why ul{margin:4px 0 0;padding-left:20px}
+.rhg-why.rhg-wb{background:var(--bb)}
+.rhg-why.rhg-wg{background:var(--g2)}
+.rhg-info{background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.35;margin:10px 0 0}
+.rhg-lr{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px dotted #9EA5A7}
+.rhg-lr span{font-size:var(--font-size-base,17px);font-weight:700}
+.rhg-lr b{font-size:18px;font-weight:700}
+.rhg-tot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--g);border-radius:14px;padding:16px 20px;margin-top:18px}
+.rhg-tot span{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.rhg-tot b{font-family:var(--c);font-weight:700;font-size:44px;line-height:1}
+.rhg-acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.rhg-acts .rhg-btn{padding:16px 18px}
+.rhg-pr{display:none}
+.rhg-z{display:block;background:#ECE9DD;border-radius:12px;animation:rhg-pulse 1.4s ease-in-out infinite}
+@keyframes rhg-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.rhg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rhg-fail{font-size:16px;font-weight:700;color:var(--r);margin:0}
+@media (max-width:640px){
+.rhg-card{padding:22px;border-radius:24px}
+.rhg-s1{width:64px;top:-30px;right:16px}.rhg-s2{width:40px;top:-20px;right:-6px}
+.rhg-grid{grid-template-columns:1fr}
+.rhg-sum{grid-template-columns:1fr 1fr}.rhg-sum .rhg-tg{grid-column:1/-1}
+.rhg-tv{font-size:23px}.rhg-t{padding:10px 12px}.rhg-tl{font-size:12px}
+.rhg-line,.rhg-line.rhg-xr{grid-template-columns:1fr 54px}.rhg-line>.rhg-f{grid-column:1/-1}.rhg-line>.rhg-f.rhg-q{grid-column:1/2}
+.rhg-res{padding:18px}
+.rhg-leg{grid-template-columns:1fr}
+.rhg-tot b{font-size:36px}
+.rhg-hrs{grid-template-columns:1fr 1fr 1fr;padding:12px}
+.rhg-top{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.rhg-z,.rhg-wk{animation:none}}
+@media print{
+body{padding:0}
+.rhg{margin:0;max-width:none;font-size:12px}
+.rhg-card{border:0;padding:0}
+.rhg-stk,.rhg-noprint,.rhg-x,.rhg-add,.rhg-acts,.rhg-btn{display:none!important}
+.rhg-pr{display:block;margin:0 0 12px}
+.rhg-pr b{display:block;font-size:20px}
+.rhg-wk{animation:none}
+.rhg-res,.rhg details,.rhg-step,.rhg-line{break-inside:avoid}
+.rhg-sel::after{display:none}
+.rhg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="rhg" id="rhg">
+<div class="rhg-card">
+<img class="rhg-stk rhg-s1" aria-hidden="true" alt="" src="https://cdn.sanity.io/images/n0r2xokl/production/d709c9bbf30711e4ff4786b9e70222fff321c8bb-966x881.png?w=200" onerror="this.remove()">
+
+<div id="rhg-ld" role="status" aria-busy="true">
+<span class="rhg-sr">Loading the Roundhouse calculator...</span>
+<div class="rhg-sum" aria-hidden="true"><i class="rhg-z" style="height:76px"></i><i class="rhg-z" style="height:76px;animation-delay:.12s"></i><i class="rhg-z rhg-tg" style="height:76px;animation-delay:.24s"></i></div>
+<i class="rhg-z" aria-hidden="true" style="height:16px;width:70%;margin:14px 0 28px"></i>
+<div class="rhg-grid" aria-hidden="true"><i class="rhg-z rhg-full" style="height:130px;animation-delay:.12s"></i><i class="rhg-z" style="height:54px;animation-delay:.24s"></i><i class="rhg-z" style="height:54px;animation-delay:.36s"></i><i class="rhg-z" style="height:54px;animation-delay:.48s"></i><i class="rhg-z" style="height:54px;animation-delay:.6s"></i></div>
+<p class="rhg-fail" id="rhg-fail" hidden></p>
+</div>
+
+<div id="rhg-app" hidden>
+<div class="rhg-pr"><b>Roundhouse Grant estimate</b><span id="rhg-prl"></span></div>
+<div class="rhg-sum" aria-live="polite">
+<div class="rhg-t"><span class="rhg-tl">Without grant</span><span class="rhg-tv" id="rhg-v1">$0</span></div>
+<div class="rhg-t"><span class="rhg-tl">With grant</span><span class="rhg-tv" id="rhg-v2">$0</span></div>
+<div class="rhg-t rhg-tg"><span class="rhg-tl">Estimated RH Grant</span><span class="rhg-tv" id="rhg-v3">$0</span><span class="rhg-tn" id="rhg-max"></span></div>
+</div>
+<div class="rhg-top">
+<p class="rhg-fine"><b id="rhg-disc1"></b> <span id="rhg-disc2"></span></p>
+<button type="button" class="rhg-btn rhg-noprint" id="rhg-reset">Reset</button>
+</div>
+
+<div class="rhg-step"><span class="rhg-n">1</span><h3 class="rhg-sh">Event basics</h3></div>
+<div class="rhg-grid">
+<div class="rhg-box rhg-full" id="rhg-nbox" aria-live="polite">
+<span class="rhg-cap">Booking notice requirements</span>
+<ul id="rhg-nlist"></ul>
+<p style="margin:8px 0 0"><b id="rhg-nfor"></b></p>
+<p class="rhg-err" id="rhg-nlate" hidden style="margin-top:6px">This date does not provide enough notice. Choose a later date or contact Roundhouse before relying on this estimate.</p>
+</div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-name">Event name</label><input class="rhg-in" id="rhg-name" type="text" value="My Club event"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-date">Event date</label><input class="rhg-in" id="rhg-date" type="date"><div class="rhg-wk" id="rhg-wk" hidden></div></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-grp">Roundhouse space <span class="rhg-hint" id="rhg-caph"></span></label><div class="rhg-sel"><select id="rhg-grp"></select></div></div>
+<div class="rhg-f" id="rhg-cfgf" hidden><label class="rhg-lb" for="rhg-cfg">Room configuration <span class="rhg-hint" id="rhg-caph2"></span></label><div class="rhg-sel"><select id="rhg-cfg"></select></div></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-att">Expected attendance</label><input class="rhg-in" id="rhg-att" type="number" min="1" max="10000" inputmode="numeric" value="300"><p class="rhg-err" id="rhg-cape" hidden></p></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-start">Event starts</label><input class="rhg-in" id="rhg-start" type="time" value="18:00"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-end">Event ends</label><input class="rhg-in" id="rhg-end" type="time" value="22:00"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-setup">Set-up starts</label><p class="rhg-note" id="rhg-sun"></p><input class="rhg-in" id="rhg-setup" type="time" value="16:00"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-pack">Pack-down finished</label><p class="rhg-note" id="rhg-pdn"></p><input class="rhg-in" id="rhg-pack" type="time" value="23:00"></div>
+<div class="rhg-hrs rhg-full"><div><span class="rhg-cap">Set-up</span><b id="rhg-h1"></b></div><div><span class="rhg-cap">Live event</span><b id="rhg-h2"></b></div><div><span class="rhg-cap">Pack-down</span><b id="rhg-h3"></b></div></div>
+</div>
+
+<div class="rhg-step"><span class="rhg-n">2</span><h3 class="rhg-sh">What is happening?</h3></div>
+<div class="rhg-grid">
+<label class="rhg-sw"><span><b>Alcohol served</b><small>Adds security and bar staffing.</small></span><input type="checkbox" id="rhg-alc"><i></i></label>
+<label class="rhg-sw"><span><b>Sound required</b><small>Needs AV equipment. Adds a technician in the Main Room or full venue.</small></span><input type="checkbox" id="rhg-snd" checked><i></i></label>
+<label class="rhg-sw"><span><b>Screens, visuals or lighting</b><small>Needs AV equipment. Adds a technician in the Main Room or full venue.</small></span><input type="checkbox" id="rhg-scr" checked><i></i></label>
+<label class="rhg-sw"><span><b>Roundhouse catering</b><small>Final selections due two weeks before the event.</small></span><input type="checkbox" id="rhg-cat"><i></i></label>
+<label class="rhg-sw rhg-full" id="rhg-tchf" hidden><span><b>AV technician needed</b><small>For live streaming or technical shows. Most portable setups are set up and left for you.</small></span><input type="checkbox" id="rhg-tch"><i></i></label>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-av">AV equipment package</label><div class="rhg-sel"><select id="rhg-av"></select></div><p class="rhg-pk"><b>Included:</b> <span id="rhg-avd"></span></p></div>
+<div class="rhg-f"><span class="rhg-lb">Current AV labour</span><p class="rhg-box" id="rhg-avl" style="margin:0"></p></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-pay">How will drinks be paid for?</label><div class="rhg-sel"><select id="rhg-pay"><option value="Drinks package">Prepaid drinks package</option><option value="Bar tab">Bar tab</option><option value="Attendees purchase drinks">Attendees purchase their own</option></select></div><p class="rhg-help" id="rhg-barn"></p></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-gst">Expected guests using the bar</label><input class="rhg-in" id="rhg-gst" type="number" min="0" max="10000" inputmode="numeric" value="0"></div>
+<div class="rhg-f rhg-full" id="rhg-bshf" hidden><label class="rhg-lb" for="rhg-bsh">Bar open for (hours) <span class="rhg-hint">Blank = whole event</span></label><input class="rhg-in" id="rhg-bsh" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="Same as the event"></div>
+<div class="rhg-f rhg-full" id="rhg-pkf"><label class="rhg-lb" for="rhg-pkh">Drinks package hours</label><div class="rhg-sel"><select id="rhg-pkh"></select></div>
+<details class="rhg-noprint"><summary>What's in the student drinks package?</summary><div class="rhg-db"><p class="rhg-help" id="rhg-dinc"></p><p class="rhg-help" style="margin-top:6px"><b id="rhg-dpp"></b></p><p class="rhg-help" style="margin-top:6px" id="rhg-dup"></p></div></details>
+<p class="rhg-orange" id="rhg-alcn"></p></div>
+<div class="rhg-f rhg-full" id="rhg-tabf" hidden><label class="rhg-lb" for="rhg-tab">Bar tab amount <span class="rhg-hint">Not covered by the grant</span></label><div class="rhg-cur"><input class="rhg-in" id="rhg-tab" type="number" min="0" step="50" inputmode="decimal" value="0"></div></div>
+<div class="rhg-f rhg-full" id="rhg-ownf" hidden><p class="rhg-box" style="margin:0;background:var(--ob);border-color:var(--o)"><b>Attendee-paid bar.</b> No drinks cost is added to the Club estimate. Bartenders and other required alcohol staffing are still included.</p></div>
+</div>
+
+<div class="rhg-step"><span class="rhg-n">3</span><h3 class="rhg-sh">Catering, equipment and quoted extras</h3></div>
+<p class="rhg-help" style="margin:-6px 0 14px">Choose a food style first, then a menu item and quantity. Add as many lines as your event needs.</p>
+<div class="rhg-lines" id="rhg-lines"></div>
+<button type="button" class="rhg-btn rhg-add" id="rhg-addl">+ Add another menu item</button>
+<span class="rhg-lb" style="margin:26px 0 12px">Equipment and room extras</span>
+<div class="rhg-lines" id="rhg-xl"></div>
+<button type="button" class="rhg-btn rhg-add" id="rhg-addx">+ Add another extra</button>
+<details style="margin-top:14px" id="rhg-exd"><summary>Add quoted or custom costs</summary><div class="rhg-db rhg-grid" id="rhg-ex"></div></details>
+
+<div class="rhg-res" aria-live="polite">
+<div id="rhg-warn"></div>
+<h3>Where your budget goes</h3>
+<div id="rhg-drv"></div>
+<h3>Cost breakdown and ways to save</h3>
+<div class="rhg-bd" id="rhg-bd"></div>
+<p class="rhg-info" id="rhg-secn"></p>
+<p class="rhg-info" id="rhg-avn"></p>
+<div class="rhg-lr" style="margin-top:14px"><span>Total without grant</span><b id="rhg-r1"></b></div>
+<div class="rhg-lr"><span>Estimated Roundhouse Grant</span><b id="rhg-r2"></b></div>
+<div class="rhg-tot"><img class="rhg-stk rhg-s2" aria-hidden="true" alt="" src="https://cdn.sanity.io/images/n0r2xokl/production/4828db6d4e97846d5a4f666645c70519e34e5f5a-310x338.png?w=200" onerror="this.remove()"><span>Your Club pays with grant</span><b id="rhg-r3"></b></div>
+<p class="rhg-fine" style="margin-top:16px"><b>Planning estimate only.</b> <span id="rhg-plan"></span></p>
+<p class="rhg-fine" id="rhg-upd"></p>
+<div class="rhg-acts">
+<a class="rhg-btn rhg-dk" id="rhg-book" href="#" target="_blank" rel="noopener">Make your booking now</a>
+<button type="button" class="rhg-btn" id="rhg-print">Print PDF for Grant application</button>
+<p class="rhg-fine" style="text-align:center">Choose “Save as PDF” in the print window.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var D,R,ST,G=function(i){return document.getElementById('rhg-'+i)};
+var WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+function w(n){return WORDS[n]||String(n)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hx(v){v=v||0;var d=v%1===0?0:2;return new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',minimumFractionDigits:d,maximumFractionDigits:d}).format(v)}
+function num(v){var t=Number(v);return isFinite(t)?Math.max(0,t):0}
+function mins(t){var p=String(t||'').split(':').map(Number);return isFinite(p[0]+p[1])?p[0]*60+p[1]:0}
+function hrs(a,b){var n=mins(b)-mins(a);if(n<0)n+=1440;return n/60}
+function pl(n,s){return n+' '+s+(n===1?'':'s')}
+function cap(v){return v?v.toLocaleString('en-AU')+' people':'capacity TBC'}
+function groups(){var g=[];D.venues.forEach(function(v){if(g.indexOf(v.group)<0)g.push(v.group)});return g}
+function inGroup(g){return D.venues.filter(function(v){return v.group===g})}
+function styles(){var s=[];D.catering.forEach(function(c){if(s.indexOf(c.style)<0)s.push(c.style)});return s}
+function item(n){for(var i=0;i<D.catering.length;i++)if(D.catering[i].name===n)return D.catering[i]}
+function extra(n){var x=D.extras||[];for(var i=0;i<x.length;i++)if(x[i].name===n)return x[i]}
+function clock(h){h=Number(h);var m=Math.round((h%1)*60),hh=Math.floor(h)%24;return (hh%12||12)+(m?':'+(m<10?'0':'')+m:'')+(hh<12?'am':'pm')}
+
+function notice(s,venue,hasCat,today){
+  var big=venue.large||s.att>=R.large_attendance,days=big?R.notice_large_days:s.att>=R.mid_attendance?R.notice_mid_days:R.notice_small_days;
+  var o={requirement:big?R.req_large:s.att>=R.mid_attendance?R.req_mid:R.req_small,cateringRequirement:hasCat?R.req_catering:null,requiredDays:days,daysUntilEvent:null,isBookingLate:false,isCateringLate:false,isFridayToSunday:false,isLate:false};
+  var p=String(s.date||'').split('-').map(Number);
+  if(p.length!==3||!p.every(function(x){return Number.isInteger(x)}))return o;
+  var f=Date.UTC(p[0],p[1]-1,p[2]),dt=new Date(f);
+  if(dt.getUTCFullYear()!==p[0]||dt.getUTCMonth()!==p[1]-1||dt.getUTCDate()!==p[2])return o;
+  var t=today||new Date(),m=Math.round((f-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),dw=dt.getUTCDay();
+  o.daysUntilEvent=m;o.isFridayToSunday=dw===5||dw===6||dw===0;o.isBookingLate=m<days;o.isCateringLate=!!hasCat&&m<R.catering_notice_days;o.isLate=o.isBookingLate||o.isCateringLate;return o}
+
+function calc(s,today){
+  var S=D.staff,venue=D.venues.filter(function(v){return v.name===s.venue})[0]||D.venues[0],av=D.av.filter(function(a){return a.name===s.av})[0]||D.av[0];
+  var live=hrs(s.start,s.end),su=hrs(s.setup,s.start),pd=hrs(s.end,s.pack);
+  var reqSu=venue.large?R.setup_min_large:R.setup_min,reqPd=R.packdown_min;
+  var d=Math.max(su,reqSu)+live+Math.max(pd,reqPd),oneDay=Number(R.venue_free_one_day)===1,free=d>0&&d<=R.free_hours;
+  var needTech=venue.autoTech||s.tech,techs=needTech?(s.sound?1:0)+(s.screens?1:0):0;
+  var em=mins(s.end),late=em>R.security_after_hour*60||(live>0&&em<mins(s.start)),why=[];
+  if(s.alcohol)why.push('alcohol is served');if(s.att>=R.security_attendance)why.push('there are '+R.security_attendance+'+ attendees');if(late)why.push('the event goes past '+clock(R.security_after_hour));
+  var sec=why.length?Math.max(1,Math.ceil(s.att/S.security.per)):0,secH=sec?Math.max(live,S.security.min):0;
+  var hasItems=s.lines.some(function(l){var c=item(l.item);return !!(c&&(c.perAttendee?s.att>0:l.qty>0))});
+  var nb=notice(s,venue,s.catering||hasItems,today);
+  var pkg=s.pay==='Drinks package',svc=(s.barHours>0?s.barHours:live)+R.bar_setup_hours+R.bar_packdown_hours;
+  var sup=s.alcohol&&s.pay==='Bar tab'?1:0,supH=sup?Math.max(svc,S.supervisor.min):0;
+  var bar=s.alcohol&&!pkg?Math.max(1,Math.ceil((s.guests>0?s.guests:s.att)/S.bar.per)):0;
+  var avH=techs>0?Math.max(d,S.av.min):0,barH=bar>0?Math.max(svc,S.bar.min):0;
+  var pp=D.drinks[String(s.pkgHours)]||0;
+  var drinks=s.alcohol?(s.pay==='Drinks package'?s.guests*pp:s.pay==='Bar tab'?s.tab:0):0;
+  var dDesc=s.pay==='Drinks package'?s.guests+' guests × '+hx(pp)+' per person for '+s.pkgHours+' hours = '+hx(drinks):s.pay==='Bar tab'?'Bar tab = '+hx(drinks):'Attendees purchase their own drinks';
+  var avA=techs*avH*S.av.rate,secA=sec*secH*S.security.rate,supA=sup*supH*S.supervisor.rate,barA=bar*barH*S.bar.rate;
+  var L=[
+   oneDay?{category:'Venue',item:venue.name+' · free for a one-day Club event',amount:0,why:'Roundhouse does not charge venue hire for a one-day Club event. Additional days in the same week are charged at '+hx(venue.price)+' per day.',reduce:'Keep your event to one day.'}:
+   {category:'Venue',item:free?venue.name+' · '+w(R.free_hours)+'-hour free Club hire applied':venue.name+' student venue hire = '+hx(venue.price),amount:free?0:venue.price,
+    why:free?'The '+d+'-hour venue window is within the '+w(R.free_hours)+' free Roundhouse venue hours available to Clubs each week.':'The '+d+'-hour venue window exceeds the '+w(R.free_hours)+' free weekly Club hours, so the full student venue hire price is included.',
+    reduce:'Keep the total venue window within '+w(R.free_hours)+' hours where practical, or choose a smaller room that still fits your audience.'},
+   {category:'AV equipment',item:av.name+' = '+hx(av.price),amount:av.price,why:av.price?'This is the student price for the selected equipment package. AV equipment is not supplied free.':'No AV equipment package is selected.',reduce:'Use only the sound, lighting and screens the event genuinely needs.'},
+   {category:'AV labour',item:pl(techs,'AV technician')+' × '+avH+' hours × '+hx(S.av.rate)+'/hour = '+hx(avA),amount:avA,
+    why:techs===2?'Sound plus screens, visuals or lighting need two AV technicians for the full venue window. AV technicians have a '+w(S.av.min)+'-hour minimum call, so '+avH+' hours are charged.':techs===1?'One AV element needs one technician for the full venue window. AV technicians have a '+w(S.av.min)+'-hour minimum call, so '+avH+' hours are charged.':(s.sound||s.screens)?'No technician is added. Portable AV in this room is usually set up and left for you. Turn on AV technician needed for live streaming or technical shows.':'No sound, screens, visuals or lighting are selected.',
+    reduce:'Reduce the time the venue is occupied, or simplify the event to one AV element if appropriate.'},
+   {category:'Security',item:pl(sec,'officer')+' × '+secH+' hours × '+hx(S.security.rate)+'/hour = '+hx(secA),amount:secA,
+    why:sec?'Security is required because '+why.join(', ')+'. One officer per '+S.security.per+' attendees, rounded up, for the live event with a '+w(S.security.min)+'-hour minimum.':'Security is only required for events with alcohol, '+R.security_attendance+'+ attendees or finishing after '+clock(R.security_after_hour)+'.',
+    reduce:'Finish by '+clock(R.security_after_hour)+', keep attendance under '+R.security_attendance+' or run an alcohol-free event.'},
+   {category:'F&B Supervisor',item:sup+' Food & Beverage Supervisor × '+supH+' hours × '+hx(S.supervisor.rate)+'/hour = '+hx(supA),amount:supA,
+    why:sup?'A bar tab needs a Food & Beverage Supervisor for the bar service time plus set-up and pack-down.':'A supervisor is only charged when the Club has a bar tab.',reduce:'Choose a drinks package or attendee-paid drinks instead of a bar tab.'},
+   {category:'Bar staff',item:pl(bar,'bartender')+' × '+barH+' hours × '+hx(S.bar.rate)+'/hour = '+hx(barA),amount:barA,
+    why:bar?'One bartender per '+S.bar.per+' expected bar guests, rounded up, for the bar service time plus '+pl(R.bar_setup_hours,'hour')+' set-up and '+pl(R.bar_packdown_hours,'hour')+' pack-down. Bar staff have a '+w(S.bar.min)+'-hour minimum call, so '+barH+' hours are charged.':s.alcohol?'Bar staff are included in the drinks package.':'No alcohol is selected, so bartenders are not added.',
+    reduce:'Shorten the bar service time, reduce expected bar guests or choose a drinks package, which includes bar staff.'},
+   {category:'Drinks',item:dDesc,amount:drinks,
+    why:s.alcohol?(s.pay==='Drinks package'?'The package price is multiplied by the number of guests. Alcohol is not covered by the Roundhouse Grant.':s.pay==='Bar tab'?"The Club's selected bar tab is added in full and is not covered by the Roundhouse Grant.":'Attendees pay for their own drinks, so there is no Club drinks cost. Required bar staffing is still included.'):'No alcohol is selected.',
+    reduce:'Choose attendee-paid drinks, lower the bar tab, shorten the package or run an alcohol-free event.'}];
+  s.lines.forEach(function(l){var c=item(l.item);if(!c)return;var n=c.perAttendee?s.att:l.qty,a=n*c.price;
+    L.push({category:'Catering',item:n+' '+c.unit+(n===1?'':'s')+' × '+hx(c.price)+'/'+c.unit+' for '+c.name+' = '+hx(a),amount:a,
+     why:c.perAttendee?'This package is charged for all '+s.att+' expected attendees. '+(c.description||''):'The selected quantity is multiplied by the student price. Minimum order: '+pl(c.minimum,c.unit)+'. '+(c.description||''),
+     reduce:c.perAttendee?'Lower the catered attendance only if it accurately reflects how many people need food, or compare the package with item-by-item catering.':'Choose fewer varieties, order closer to expected attendance and avoid exceeding minimums unnecessarily.'})});
+  (s.items||[]).forEach(function(l){var x=extra(l.item);if(!x||!l.qty)return;var a=l.qty*x.price;
+    L.push({category:x.category,item:l.qty+' × '+x.name+' × '+hx(x.price)+' = '+hx(a),amount:a,why:'Equipment or room extra at the listed student price.',reduce:'Check whether you need every item, or whether the Club can supply it with approval.'})});
+  s.extras.forEach(function(e){L.push({category:'Other',item:e.label||'Quoted extra',amount:e.cost,why:e.cost?'This cost has been added from a separate Roundhouse quote.':'No quoted cost is entered.',reduce:'Ask whether the item is essential, can be shared, or can be supplied by the Club with approval.'})});
+  var elig={};D.categories.forEach(function(c){elig[c.category]=c.eligible});
+  var total=L.reduce(function(t,l){return t+l.amount},0),inel=L.filter(function(l){return elig[l.category]===false}).reduce(function(t,l){return t+l.amount},0);
+  var eligible=Math.max(0,total-inel),grant=Math.min(R.grant_max,eligible),withG=Math.max(0,total-grant);
+  var drv=D.categories.map(function(c){var a=L.filter(function(l){return l.category===c.category}).reduce(function(t,l){return t+l.amount},0);return{category:c.category,colour:c.colour,amount:a,percentage:total>0?a/total:0}});
+  var W=[];
+  if(nb.isBookingLate&&nb.requirement)W.push('The selected date does not meet the minimum booking notice. '+nb.requirement);
+  if(nb.isCateringLate&&nb.cateringRequirement)W.push('The selected date is too close to meet the catering deadline. '+nb.cateringRequirement);
+  if(venue.capacity&&s.att>venue.capacity)W.push('Attendance is above the listed capacity for '+venue.name+'.');
+  if(!venue.capacity)W.push('The capacity for '+venue.name+' still needs to be confirmed with Roundhouse.');
+  s.lines.forEach(function(l){var c=item(l.item),n=c&&c.perAttendee?s.att:l.qty;if(c&&n>0&&n<c.minimum)W.push(c.name+' is below the listed minimum order of '+c.minimum+' '+c.unit+'s.')});
+  if(s.alcohol&&!s.guests)W.push('Alcohol is selected but expected bar guests are zero, so staffing may be underestimated.');
+  if(s.alcohol&&s.pay==='Drinks package'&&!s.pkgHours)W.push('A drinks package is selected but the package duration is zero.');
+  if(s.alcohol&&s.pay==='Bar tab'&&!s.tab)W.push('A bar tab is selected but the tab amount is zero.');
+  if((s.sound||s.screens)&&!av.price&&!(s.items||[]).some(function(l){var x=extra(l.item);return x&&x.category==='AV equipment'&&l.qty>0}))W.push('Sound, screens, visuals or lighting are selected but no AV equipment is included.');
+  if(su<reqSu)W.push('This event needs at least '+pl(reqSu,'hour')+' of set-up time before it starts.');
+  if(pd<reqPd)W.push('All events need at least '+(reqPd===1?'one hour':pl(reqPd,'hour'))+' of pack-down time after they finish.');
+  if(d<=0||live<=0)W.push('Check your times. The calculator needs a valid bump-in, event and departure window.');
+  if(su>12||pd>12)W.push('Your event times may be out of order. Please check bump-in, event start, event end and departure.');
+  return{secWhy:why,needTech:needTech,venue:venue,av:av,notice:nb,setUpHours:su,liveEventHours:live,packDownHours:pd,requiredSetUp:reqSu,setUpTooShort:su<reqSu,packDownTooShort:pd<reqPd,staffHours:d,avTechs:techs,avHours:avH,securityCount:sec,lines:L,totalWithout:total,totalWith:withG,alcoholCost:inel,eligibleCost:eligible,grant:grant,drivers:drv,warnings:W}}
+
+var DEF={name:'My Club event',date:'',group:'',venue:'',att:300,setup:'16:00',start:'18:00',end:'22:00',pack:'23:00',alcohol:false,sound:true,screens:true,catering:false,tech:false,barHours:0,items:[{item:'',qty:0}],pay:'Drinks package',guests:0,pkgHours:0,tab:0,av:'Main Room conference/dinner',lines:[{style:'',item:'',qty:0}],extras:[{label:'',cost:0},{label:'',cost:0}]};
+function fresh(){var s=JSON.parse(JSON.stringify(DEF));s.group=D.venues[0].group;s.venue=D.venues[0].name;if(!D.av.some(function(a){return a.name===s.av}))s.av=D.av[0].name;return s}
+function opt(v,t,sel){return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(t)+'</option>'}
+
+function setup(){
+  G('grp').innerHTML=groups().map(function(g){var v=inGroup(g);return opt(g,g+' · '+(v.length===1?cap(v[0].capacity):'capacity varies'))}).join('');
+  G('av').innerHTML=D.av.map(function(a){return opt(a.name,a.name+' · '+hx(a.price))}).join('');
+  G('pkh').innerHTML=opt('0','No package')+Object.keys(D.drinks).sort(function(a,b){return a-b}).map(function(h){return opt(h,pl(Number(h),'hour')+' · '+hx(D.drinks[h])+' pp')}).join('');
+  G('nlist').innerHTML=[R.notice_1,R.notice_2,R.notice_3,R.notice_4].filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
+  G('sun').textContent=R.setup_note;G('pdn').textContent=R.packdown_note;G('wk').textContent=R.weekend_warning;
+  var dc=String(R.disclaimer||''),i=dc.indexOf('.')+1;G('disc1').textContent=dc.slice(0,i);G('disc2').textContent=dc.slice(i);
+  G('plan').textContent=R.planning_note;G('alcn').textContent=R.alcohol_note;G('dinc').textContent=R.drinks_includes;G('dup').textContent=R.drinks_upgrade;
+  G('dpp').textContent='Per person: '+Object.keys(D.drinks).map(function(h){return pl(Number(h),'hr')+' '+hx(D.drinks[h])}).join(' · ');
+  G('barn').textContent='Bartenders: one per '+D.staff.bar.per+' bar guests for bar service time plus set-up and pack-down, minimum '+w(D.staff.bar.min)+'-hour call. Included in drinks packages. A bar tab also adds a Food & Beverage Supervisor.';
+  G('max').textContent='Maximum '+hx(R.grant_max);G('book').href=R.booking_url;
+  if(R.rates_updated)G('upd').textContent='Roundhouse student prices, rates last updated '+R.rates_updated+'.';
+  load(fresh())}
+
+function load(s){ST=s;
+  G('name').value=s.name;G('date').value=s.date;G('grp').value=s.group;G('att').value=s.att;G('start').value=s.start;G('end').value=s.end;G('setup').value=s.setup;G('pack').value=s.pack;
+  G('alc').checked=s.alcohol;G('snd').checked=s.sound;G('scr').checked=s.screens;G('cat').checked=s.catering;G('tch').checked=s.tech;G('bsh').value=s.barHours||'';G('pay').value=s.pay;G('gst').value=s.guests;G('pkh').value=String(s.pkgHours);G('tab').value=s.tab;G('av').value=s.av;
+  cfg();lines();xlines();extras();G('exd').open=false;draw()}
+
+function cfg(){var v=inGroup(ST.group);G('cfgf').hidden=v.length<2;
+  if(v.length>1)G('cfg').innerHTML=v.map(function(x){return opt(x.name,x.name+' · '+cap(x.capacity),ST.venue)}).join('')}
+
+function lines(){var st=styles(),one=ST.lines.length===1;
+  G('lines').innerHTML=ST.lines.map(function(l,i){var c=item(l.item),its=D.catering.filter(function(x){return x.style===l.style});
+   return '<div class="rhg-line" data-i="'+i+'"><div class="rhg-f"><label class="rhg-lb" for="rhg-ls'+i+'">Food style '+(i+1)+'</label><div class="rhg-sel"><select id="rhg-ls'+i+'" data-k="style">'+opt('','Choose a style',l.style)+st.map(function(x){return opt(x,x,l.style)}).join('')+'</select></div></div>'+
+   '<div class="rhg-f"><label class="rhg-lb" for="rhg-li'+i+'">Menu item'+(c?' <span class="rhg-hint">'+hx(c.price)+' per '+esc(c.unit)+' · min '+c.minimum+'</span>':'')+'</label><div class="rhg-sel"><select id="rhg-li'+i+'" data-k="item"'+(l.style?'':' disabled')+'>'+opt('',l.style?'Choose an item':'Choose a style first',l.item)+its.map(function(x){return opt(x.name,x.name+' · '+hx(x.price),l.item)}).join('')+'</select></div></div>'+
+   '<div class="rhg-f rhg-q"><label class="rhg-lb" for="rhg-lq'+i+'">'+(c&&c.perAttendee?'Attendees':'Quantity')+'</label><input class="rhg-in" id="rhg-lq'+i+'" data-k="qty" type="number" min="0" max="10000" inputmode="numeric" value="'+(c&&c.perAttendee?ST.att:l.qty)+'"'+(!c||c.perAttendee?' disabled':'')+'></div>'+
+   '<button type="button" class="rhg-x" data-k="del" aria-label="Remove catering item '+(i+1)+'"'+(one?' disabled':'')+'>×</button>'+
+   (c&&c.description?'<p class="rhg-desc">'+esc(c.description)+'</p>':'')+'</div>'}).join('')}
+
+function xlines(){var one=ST.items.length===1,x=D.extras||[],cats=[];x.forEach(function(e){if(cats.indexOf(e.category)<0)cats.push(e.category)});
+  G('xl').innerHTML=ST.items.map(function(l,i){var e=extra(l.item);
+   return '<div class="rhg-line rhg-xr" data-x="'+i+'"><div class="rhg-f"><label class="rhg-lb" for="rhg-xi'+i+'">Extra '+(i+1)+(e?' <span class="rhg-hint">'+hx(e.price)+' '+esc(e.unit)+'</span>':'')+'</label><div class="rhg-sel"><select id="rhg-xi'+i+'" data-k="xitem">'+opt('','Choose an item',l.item)+cats.map(function(c){return '<optgroup label="'+esc(c)+'">'+x.filter(function(e){return e.category===c}).map(function(e){return opt(e.name,e.name+' · '+hx(e.price),l.item)}).join('')+'</optgroup>'}).join('')+'</select></div></div>'+
+   '<div class="rhg-f rhg-q"><label class="rhg-lb" for="rhg-xq'+i+'">Quantity</label><input class="rhg-in" id="rhg-xq'+i+'" data-k="xqty" type="number" min="0" max="1000" inputmode="numeric" value="'+l.qty+'"'+(e?'':' disabled')+'></div>'+
+   '<button type="button" class="rhg-x" data-k="xdel" aria-label="Remove extra '+(i+1)+'"'+(one?' disabled':'')+'>×</button></div>'}).join('')}
+
+function extras(){G('ex').innerHTML=ST.extras.map(function(e,i){return '<div class="rhg-f"><label class="rhg-lb" for="rhg-el'+i+'">Cost '+(i+1)+' description</label><input class="rhg-in" id="rhg-el'+i+'" data-e="'+i+'" data-k="label" type="text" placeholder="e.g. stage reset" value="'+esc(e.label)+'"></div><div class="rhg-f"><label class="rhg-lb" for="rhg-ec'+i+'">Estimated student cost</label><div class="rhg-cur"><input class="rhg-in" id="rhg-ec'+i+'" data-e="'+i+'" data-k="cost" type="number" min="0" inputmode="decimal" value="'+e.cost+'"></div></div>'}).join('')}
+
+function read(){var s=ST;s.name=G('name').value;s.date=G('date').value;s.att=num(G('att').value);s.start=G('start').value;s.end=G('end').value;s.setup=G('setup').value;s.pack=G('pack').value;
+  s.alcohol=G('alc').checked;s.sound=G('snd').checked;s.screens=G('scr').checked;s.catering=G('cat').checked;s.tech=G('tch').checked;s.barHours=num(G('bsh').value);s.pay=G('pay').value;s.guests=num(G('gst').value);s.pkgHours=Number(G('pkh').value)||0;s.tab=num(G('tab').value);s.av=G('av').value;
+  if(!G('cfgf').hidden)s.venue=G('cfg').value}
+
+function cls(el,c,on){el.classList[on?'add':'remove'](c)}
+function draw(){var s=ST,r=calc(s),nb=r.notice,st=s.name||'Your event';
+  G('v1').textContent=hx(r.totalWithout);G('v2').textContent=hx(r.totalWith);G('v3').textContent=hx(r.grant);
+  G('r1').textContent=hx(r.totalWithout);G('r2').textContent='− '+hx(r.grant);G('r3').textContent=hx(r.totalWith);
+  G('prl').textContent=st+(s.date?' · '+s.date.split('-').reverse().join('/'):'')+' · '+r.venue.name+' · '+s.att+' attendees · Printed '+new Date().toLocaleDateString('en-AU');
+  cls(G('nbox'),'rhg-late',nb.isLate);G('nlate').hidden=!nb.isLate;
+  var dd=nb.daysUntilEvent===null?'':' You currently have '+pl(Math.max(0,nb.daysUntilEvent),'day')+' before the event.';
+  G('nfor').textContent='For this event: '+nb.requirement+(nb.cateringRequirement?' '+nb.cateringRequirement:'')+dd;
+  cls(G('date'),'rhg-bad',nb.isBookingLate);G('date').setAttribute('aria-invalid',nb.isBookingLate);G('wk').hidden=!nb.isFridayToSunday;
+  G('caph').textContent=cap(r.venue.capacity);G('caph2').textContent=cap(r.venue.capacity);
+  var over=!!(r.venue.capacity&&s.att>r.venue.capacity);cls(G('att'),'rhg-bad',over);G('att').setAttribute('aria-invalid',over);G('cape').hidden=!over;
+  if(over)G('cape').textContent='This is above the listed '+r.venue.capacity.toLocaleString('en-AU')+'-person capacity for '+r.venue.name+'.';
+  cls(G('setup'),'rhg-bad',r.setUpTooShort);cls(G('sun'),'rhg-nb',r.setUpTooShort);cls(G('pack'),'rhg-bad',r.packDownTooShort);cls(G('pdn'),'rhg-nb',r.packDownTooShort);
+  G('h1').textContent=pl(r.setUpHours,'hour');G('h2').textContent=pl(r.liveEventHours,'hour');G('h3').textContent=pl(r.packDownHours,'hour');
+  G('avd').textContent=r.av.description;G('avl').textContent=r.avTechs?pl(r.avTechs,'technician')+' for '+r.avHours+' hours. AV technicians have a minimum '+w(D.staff.av.min)+'-hour call.':(s.sound||s.screens)&&!r.needTech?'No technician. Portable AV is usually set up and left for you.':'No technician needed.';
+  ['pay','gst','pkh','tab','bsh'].forEach(function(k){G(k).disabled=!s.alcohol});G('tchf').hidden=!!r.venue.autoTech;G('bshf').hidden=!s.alcohol||s.pay==='Drinks package';
+  G('pkf').hidden=s.pay!=='Drinks package';G('tabf').hidden=s.pay!=='Bar tab';G('ownf').hidden=s.pay!=='Attendees purchase drinks';
+  G('warn').innerHTML=r.warnings.length?'<div class="rhg-warn"><b>Check before relying on this estimate</b><ul>'+r.warnings.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'<p class="rhg-ok"><b>No obvious input issues.</b> Roundhouse still needs to confirm the final quote and operating requirements.</p>';
+  var he=r.drivers.filter(function(x){return x.amount>0});
+  G('drv').innerHTML=he.length?'<div class="rhg-bar" role="img" aria-label="Percentage of total cost by category">'+he.map(function(x){return '<i style="width:'+(x.percentage*100)+'%;background:'+esc(x.colour)+'" title="'+esc(x.category)+': '+Math.round(x.percentage*100)+'%"></i>'}).join('')+'</div><div class="rhg-leg">'+he.map(function(x){return '<div class="rhg-lg"><span><i class="rhg-dot" style="background:'+esc(x.colour)+'"></i>'+esc(x.category)+'</span><em>'+hx(x.amount)+' · '+Math.round(x.percentage*100)+'%</em></div>'}).join('')+'</div>':'<p class="rhg-help">Add event details to see the budget breakdown.</p>';
+  var open={};[].forEach.call(G('bd').querySelectorAll('details'),function(d){if(d.open)open[d.getAttribute('data-c')]=1});
+  var bh=he.map(function(x){var t=r.lines.filter(function(l){return l.category===x.category&&l.amount>0}),rd=[];t.forEach(function(l){if(rd.indexOf(l.reduce)<0)rd.push(l.reduce)});
+    var ne=D.categories.some(function(c){return c.category===x.category&&!c.eligible});
+    return '<details data-c="'+esc(x.category)+'"'+(open[x.category]?' open':'')+'><summary><span>'+esc(x.category)+'<small>'+hx(x.amount)+' · '+Math.round(x.percentage*100)+'% of total budget'+(ne?' · not covered by the grant':'')+'</small></span></summary><div class="rhg-db">'+
+    t.map(function(l){return '<div class="rhg-row"><span>'+esc(l.item)+'</span><b>'+hx(l.amount)+'</b></div>'}).join('')+
+    '<div class="rhg-why rhg-wb"><b>How this is calculated</b><ul>'+t.map(function(l){return '<li>'+esc(l.why)+'</li>'}).join('')+'</ul></div>'+
+    '<div class="rhg-why rhg-wg"><b>Ways to reduce this cost</b><ul>'+rd.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></details>'}).join('');if(bh!==G('bd').innerHTML)G('bd').innerHTML=bh;
+  G('secn').innerHTML='<b>Security:</b> '+(r.securityCount?esc(pl(r.securityCount,'officer'))+' added because '+esc(r.secWhy.join(', '))+'.':'Not required. Security is added for alcohol, '+R.security_attendance+'+ attendees or events finishing after '+clock(R.security_after_hour)+'.');
+  G('avn').innerHTML='<b>AV:</b> '+(r.avTechs===2?'Sound plus screens, visuals or lighting means two AV technicians.':r.avTechs===1?'One AV element means one technician.':'No AV technician labour added.')+(r.avTechs?' AV technicians have a minimum '+w(D.staff.av.min)+'-hour call.':'')}
+
+var root=G('app');
+root.addEventListener('input',function(e){var t=e.target,ln=t.closest('.rhg-line');
+  if(ln&&t.getAttribute('data-k')==='qty'){ST.lines[+ln.getAttribute('data-i')].qty=num(t.value)}
+  else if(ln&&t.getAttribute('data-k')==='xqty'){ST.items[+ln.getAttribute('data-x')].qty=num(t.value)}
+  else if(t.hasAttribute('data-e')){var x=ST.extras[+t.getAttribute('data-e')];if(t.getAttribute('data-k')==='label')x.label=t.value;else x.cost=num(t.value)}
+  else read();
+  if(t.id==='rhg-att')[].forEach.call(G('lines').querySelectorAll('input[disabled]'),function(q){var c=item(ST.lines[+q.closest('.rhg-line').getAttribute('data-i')].item);if(c)q.value=ST.att});
+  draw()});
+root.addEventListener('change',function(e){var t=e.target,ln=t.closest('.rhg-line'),k=t.getAttribute('data-k');
+  if(t.tagName==='INPUT'&&t.type!=='checkbox')return;
+  if(t.id==='rhg-grp'){ST.group=t.value;ST.venue=inGroup(t.value)[0].name;cfg()}
+  else if(ln&&k==='style'){ST.lines[+ln.getAttribute('data-i')]={style:t.value,item:'',qty:0};lines()}
+  else if(ln&&k==='item'){ST.lines[+ln.getAttribute('data-i')].item=t.value;lines()}
+  else if(ln&&k==='xitem'){var it=ST.items[+ln.getAttribute('data-x')];it.item=t.value;if(t.value&&!it.qty)it.qty=1;xlines()}
+  read();draw()});
+root.addEventListener('click',function(e){var t=e.target,ln=t.closest('.rhg-line');
+  if(ln&&t.getAttribute('data-k')==='del'&&ST.lines.length>1){ST.lines.splice(+ln.getAttribute('data-i'),1);lines();draw()}
+  else if(ln&&t.getAttribute('data-k')==='xdel'&&ST.items.length>1){ST.items.splice(+ln.getAttribute('data-x'),1);xlines();draw()}
+  else if(t.id==='rhg-addx'){ST.items.push({item:'',qty:0});xlines();draw()}
+  else if(t.id==='rhg-addl'){ST.lines.push({style:'',item:'',qty:0});lines();draw()}
+  else if(t.id==='rhg-reset'){load(fresh())}
+  else if(t.id==='rhg-print'){window.print()}});
+var prevTitle=document.title,openBefore=[];
+addEventListener('beforeprint',function(){document.title='Roundhouse grant estimate - '+(ST&&ST.name||'Club event');openBefore=[];[].forEach.call(root.querySelectorAll('details'),function(d){if(!d.open){openBefore.push(d);d.open=true}})});
+addEventListener('afterprint',function(){document.title=prevTitle;openBefore.forEach(function(d){d.open=false})});
+
+window.rhgCalc=function(s,today){return calc(s,today)};
+var IN=document.getElementById('rhg-data');(IN?Promise.resolve(JSON.parse(IN.textContent)):fetch('rates.json',{cache:'no-cache'}).then(function(x){if(!x.ok)throw Error('HTTP '+x.status);return x.json()})).then(function(j){
+  if(!j||!j.rules||!j.venues||!j.venues.length||!j.staff)throw Error('rates.json is missing sections');
+  var miss=['venue_free_one_day','security_attendance','security_after_hour','bar_setup_hours','bar_packdown_hours'].filter(function(k){return typeof j.rules[k]!=='number'});
+  if(!j.extras)miss.push('extras');if(!j.venues.every(function(v){return typeof v.autoTech==='boolean'}))miss.push('venue autoTech');
+  if(miss.length)throw Error('rates.json is out of date, missing '+miss.join(', '));
+  D=j;R=j.rules;setup();G('ld').hidden=true;G('app').hidden=false}).catch(function(err){
+  var f=G('fail');f.textContent='Could not load the calculator ('+err.message+'). Please refresh, or contact the Arc Clubs team.';f.hidden=false;G('ld').removeAttribute('aria-busy');
+  [].forEach.call(G('ld').querySelectorAll('.rhg-z,.rhg-sum'),function(z){z.style.display='none'})});
+})();
+</script>
+<script>
+(function(){var el=document.querySelector('.rhg'),last=0,t0=Date.now();function send(force){var h=Math.ceil(el.getBoundingClientRect().bottom+scrollY)+40;if(h!==last||force===true){last=h;[location.href,location.href.replace(/\/$/,'')].forEach(function(u){parent.postMessage({type:'resize-iframe',height:h,iframe_src:u},'*')})}}
+try{new ResizeObserver(send).observe(el)}catch(e){}
+new MutationObserver(function(){setTimeout(send,30)}).observe(el,{childList:true,subtree:true,attributes:true,characterData:true});
+addEventListener('load',send);document.addEventListener('load',send,true);setInterval(function(){send(Date.now()-t0<20000)},700);send()})();
+</script>
+</body>
+</html>
