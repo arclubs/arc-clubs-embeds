@@ -13,7 +13,7 @@
 html,body{margin:0;background:transparent}
 body{padding:0 16px}
 .rhg{--s:gotham,"Gotham HTF","Gotham","Montserrat","Helvetica Neue",Arial,sans-serif;--c:gothamCondensed,"Gotham Condensed","Gotham HTF","Montserrat","Arial Narrow",sans-serif;--k:#0C1E24;--e:#F7F4E7;--g:#7AC143;--g2:#E4F3D9;--m:#3D4B50;--r:#C62828;--rb:#FDECEC;--o:#F49121;--ob:#FEF0E0;--b:#1B89C6;--bb:#E3F1F9;
-max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-size:var(--font-size-base,17px);line-height:1.45}
+max-width:none;margin:40px 0 32px;color:var(--k);font-family:var(--s);font-size:var(--font-size-base,17px);line-height:1.45}
 .rhg *{box-sizing:border-box;letter-spacing:normal;font-family:var(--s)}
 .rhg [hidden]{display:none!important}
 .rhg-card{position:relative;background:#fff;border:1px solid var(--k);border-radius:40px;padding:32px}
@@ -27,7 +27,15 @@ max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-s
 .rhg-tv{display:block;font-family:var(--c);font-weight:700;font-size:30px;line-height:1.1}
 .rhg-tn{display:block;font-size:13px;color:var(--k)}
 .rhg-fine{font-size:14px;line-height:1.4;color:var(--m);margin:0 0 6px}
-.rhg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 22px}
+.rhg-top{display:flex;justify-content:flex-end;margin:0 0 6px}
+.rhg-nl{font-size:16px;line-height:1.4;border-left:4px solid var(--b);padding:4px 0 4px 12px}
+.rhg-nl.rhg-late{border-left-color:var(--r)}
+.rhg-nl .rhg-err{display:inline;font-size:16px}
+.rhg .rhg-mini{border:0;padding:0;background:none;margin-top:4px}
+.rhg .rhg-mini summary{padding:2px 0;font-size:14px;font-weight:700;text-decoration:underline;justify-content:flex-start}
+.rhg .rhg-mini summary::after{content:""}
+.rhg-mini ul{margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.4;color:var(--m)}
+.rhg .rhg-more{margin-top:26px;border-style:dashed}
 .rhg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--k);background:#fff;color:var(--k);border-radius:20px;padding:10px 18px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-decoration:none;line-height:1.2}
 .rhg-btn:hover{background:var(--k);color:#fff}
 .rhg-btn.rhg-dk{background:var(--k);color:#fff}
@@ -39,6 +47,9 @@ max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-s
 .rhg-n{display:inline-flex;width:34px;height:34px;flex:none;border-radius:50%;background:var(--k);color:#fff;align-items:center;justify-content:center;font-size:16px;font-weight:700}
 .rhg-sh{font-size:var(--font-size-base,17px);font-weight:700;margin:0}
 .rhg-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.rhg-w2{grid-column:span 2}
+.rhg-hw{grid-column:1/-1}
+.rhg-tnr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rhg-full{grid-column:1/-1}
 .rhg-f{display:flex;flex-direction:column;gap:8px;min-width:0}
 .rhg-lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:var(--font-size-base,17px);font-weight:700}
@@ -51,7 +62,7 @@ max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-s
 .rhg-in:disabled,.rhg-sel select:disabled{background:#F2F2EF;color:#7B8588;border-color:#9EA5A7}
 .rhg-sel{position:relative}
 .rhg-sel::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid var(--k);border-bottom:2px solid var(--k);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.rhg-sel select{padding-right:46px}
+.rhg-sel select{padding-right:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rhg-cur{position:relative}
 .rhg-cur::before{content:"$";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;pointer-events:none}
 .rhg-cur .rhg-in{padding-left:34px}
@@ -123,6 +134,8 @@ max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-s
 .rhg-tot b{font-family:var(--c);font-weight:700;font-size:44px;line-height:1}
 .rhg-acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .rhg-acts .rhg-btn{padding:16px 18px}
+@media (min-width:641px){.rhg-acts{display:grid;grid-template-columns:1fr 1fr}.rhg-acts p{grid-column:2}}
+@media (min-width:1000px){.rhg-grid{grid-template-columns:repeat(4,1fr)}.rhg-hw{grid-column:span 3}.rhg-leg{grid-template-columns:repeat(4,1fr)}}
 .rhg-pr{display:none}
 .rhg-z{display:block;background:#ECE9DD;border-radius:12px;animation:rhg-pulse 1.4s ease-in-out infinite}
 @keyframes rhg-pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -131,7 +144,7 @@ max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-s
 @media (max-width:640px){
 .rhg-card{padding:22px;border-radius:24px}
 .rhg-s1{width:64px;top:-30px;right:16px}.rhg-s2{width:40px;top:-20px;right:-6px}
-.rhg-grid{grid-template-columns:1fr}
+.rhg-grid{grid-template-columns:1fr}.rhg-w2{grid-column:auto}.rhg-tnr{grid-template-columns:1fr}
 .rhg-sum{grid-template-columns:1fr 1fr}.rhg-sum .rhg-tg{grid-column:1/-1}
 .rhg-tv{font-size:23px}.rhg-t{padding:10px 12px}.rhg-tl{font-size:12px}
 .rhg-line,.rhg-line.rhg-xr{grid-template-columns:1fr 54px}.rhg-line>.rhg-f{grid-column:1/-1}.rhg-line>.rhg-f.rhg-q{grid-column:1/2}
@@ -139,7 +152,7 @@ max-width:820px;margin:40px auto 32px;color:var(--k);font-family:var(--s);font-s
 .rhg-leg{grid-template-columns:1fr}
 .rhg-tot b{font-size:36px}
 .rhg-hrs{grid-template-columns:1fr 1fr 1fr;padding:12px}
-.rhg-top{flex-direction:column}
+
 }
 @media (prefers-reduced-motion:reduce){.rhg-z,.rhg-wk{animation:none}}
 @media print{
@@ -165,7 +178,7 @@ body{padding:0}
 <span class="rhg-sr">Loading the Roundhouse calculator...</span>
 <div class="rhg-sum" aria-hidden="true"><i class="rhg-z" style="height:76px"></i><i class="rhg-z" style="height:76px;animation-delay:.12s"></i><i class="rhg-z rhg-tg" style="height:76px;animation-delay:.24s"></i></div>
 <i class="rhg-z" aria-hidden="true" style="height:16px;width:70%;margin:14px 0 28px"></i>
-<div class="rhg-grid" aria-hidden="true"><i class="rhg-z rhg-full" style="height:130px;animation-delay:.12s"></i><i class="rhg-z" style="height:54px;animation-delay:.24s"></i><i class="rhg-z" style="height:54px;animation-delay:.36s"></i><i class="rhg-z" style="height:54px;animation-delay:.48s"></i><i class="rhg-z" style="height:54px;animation-delay:.6s"></i></div>
+<div class="rhg-grid" aria-hidden="true"><i class="rhg-z rhg-full" style="height:44px;animation-delay:.12s"></i><i class="rhg-z" style="height:54px;animation-delay:.24s"></i><i class="rhg-z" style="height:54px;animation-delay:.36s"></i><i class="rhg-z" style="height:54px;animation-delay:.48s"></i><i class="rhg-z" style="height:54px;animation-delay:.6s"></i></div>
 <p class="rhg-fail" id="rhg-fail" hidden></p>
 </div>
 
@@ -176,71 +189,68 @@ body{padding:0}
 <div class="rhg-t"><span class="rhg-tl">With grant</span><span class="rhg-tv" id="rhg-v2">$0</span></div>
 <div class="rhg-t rhg-tg"><span class="rhg-tl">Estimated RH Grant</span><span class="rhg-tv" id="rhg-v3">$0</span><span class="rhg-tn" id="rhg-max"></span></div>
 </div>
-<div class="rhg-top">
-<p class="rhg-fine"><b id="rhg-disc1"></b> <span id="rhg-disc2"></span></p>
-<button type="button" class="rhg-btn rhg-noprint" id="rhg-reset">Reset</button>
-</div>
+<div class="rhg-top"><button type="button" class="rhg-btn rhg-noprint" id="rhg-reset">Reset</button></div>
 
 <div class="rhg-step"><span class="rhg-n">1</span><h3 class="rhg-sh">Event basics</h3></div>
 <div class="rhg-grid">
-<div class="rhg-box rhg-full" id="rhg-nbox" aria-live="polite">
-<span class="rhg-cap">Booking notice requirements</span>
-<ul id="rhg-nlist"></ul>
-<p style="margin:8px 0 0"><b id="rhg-nfor"></b></p>
-<p class="rhg-err" id="rhg-nlate" hidden style="margin-top:6px">This date does not provide enough notice. Choose a later date or contact Roundhouse before relying on this estimate.</p>
-</div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-name">Event name</label><input class="rhg-in" id="rhg-name" type="text" value="My Club event"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-name">Event name</label><input class="rhg-in" id="rhg-name" type="text" placeholder="e.g. Networking Night"></div>
 <div class="rhg-f"><label class="rhg-lb" for="rhg-date">Event date</label><input class="rhg-in" id="rhg-date" type="date"><div class="rhg-wk" id="rhg-wk" hidden></div></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-att">Expected attendance</label><input class="rhg-in" id="rhg-att" type="number" min="1" max="10000" inputmode="numeric" placeholder="e.g. 120"><p class="rhg-err" id="rhg-cape" hidden></p></div>
 <div class="rhg-f"><label class="rhg-lb" for="rhg-grp">Roundhouse space <span class="rhg-hint" id="rhg-caph"></span></label><div class="rhg-sel"><select id="rhg-grp"></select></div></div>
-<div class="rhg-f" id="rhg-cfgf" hidden><label class="rhg-lb" for="rhg-cfg">Room configuration <span class="rhg-hint" id="rhg-caph2"></span></label><div class="rhg-sel"><select id="rhg-cfg"></select></div></div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-att">Expected attendance</label><input class="rhg-in" id="rhg-att" type="number" min="1" max="10000" inputmode="numeric" value="300"><p class="rhg-err" id="rhg-cape" hidden></p></div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-start">Event starts</label><input class="rhg-in" id="rhg-start" type="time" value="18:00"></div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-end">Event ends</label><input class="rhg-in" id="rhg-end" type="time" value="22:00"></div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-setup">Set-up starts</label><p class="rhg-note" id="rhg-sun"></p><input class="rhg-in" id="rhg-setup" type="time" value="16:00"></div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-pack">Pack-down finished</label><p class="rhg-note" id="rhg-pdn"></p><input class="rhg-in" id="rhg-pack" type="time" value="23:00"></div>
+<div class="rhg-f rhg-w2" id="rhg-cfgf" hidden><label class="rhg-lb" for="rhg-cfg">Room configuration <span class="rhg-hint" id="rhg-caph2"></span></label><div class="rhg-sel"><select id="rhg-cfg"></select></div></div>
+<div class="rhg-nl rhg-full" id="rhg-nbox" aria-live="polite"><b id="rhg-nfor"></b> <span class="rhg-err" id="rhg-nlate" hidden>Too soon: choose a later date or contact Roundhouse.</span>
+<details class="rhg-mini rhg-noprint"><summary>See all booking rules</summary><ul id="rhg-nlist"></ul></details></div>
+<div class="rhg-full rhg-tnr"><p class="rhg-note" id="rhg-sun"></p><p class="rhg-note" id="rhg-pdn"></p></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-setup">Set-up starts</label><input class="rhg-in" id="rhg-setup" type="time"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-start">Event starts</label><input class="rhg-in" id="rhg-start" type="time"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-end">Event ends</label><input class="rhg-in" id="rhg-end" type="time"></div>
+<div class="rhg-f"><label class="rhg-lb" for="rhg-pack">Pack-down finished</label><input class="rhg-in" id="rhg-pack" type="time"></div>
 <div class="rhg-hrs rhg-full"><div><span class="rhg-cap">Set-up</span><b id="rhg-h1"></b></div><div><span class="rhg-cap">Live event</span><b id="rhg-h2"></b></div><div><span class="rhg-cap">Pack-down</span><b id="rhg-h3"></b></div></div>
 </div>
 
-<div class="rhg-step"><span class="rhg-n">2</span><h3 class="rhg-sh">What is happening?</h3></div>
+<div class="rhg-step"><span class="rhg-n">2</span><h3 class="rhg-sh">What's happening?</h3></div>
 <div class="rhg-grid">
-<label class="rhg-sw"><span><b>Alcohol served</b><small>Adds security and bar staffing.</small></span><input type="checkbox" id="rhg-alc"><i></i></label>
-<label class="rhg-sw"><span><b>Sound required</b><small>Needs AV equipment. Adds a technician in the Main Room or full venue.</small></span><input type="checkbox" id="rhg-snd" checked><i></i></label>
-<label class="rhg-sw"><span><b>Screens, visuals or lighting</b><small>Needs AV equipment. Adds a technician in the Main Room or full venue.</small></span><input type="checkbox" id="rhg-scr" checked><i></i></label>
-<label class="rhg-sw"><span><b>Roundhouse catering</b><small>Final selections due two weeks before the event.</small></span><input type="checkbox" id="rhg-cat"><i></i></label>
-<label class="rhg-sw rhg-full" id="rhg-tchf" hidden><span><b>AV technician needed</b><small>For live streaming or technical shows. Most portable setups are set up and left for you.</small></span><input type="checkbox" id="rhg-tch"><i></i></label>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-av">AV equipment package</label><div class="rhg-sel"><select id="rhg-av"></select></div><p class="rhg-pk"><b>Included:</b> <span id="rhg-avd"></span></p></div>
-<div class="rhg-f"><span class="rhg-lb">Current AV labour</span><p class="rhg-box" id="rhg-avl" style="margin:0"></p></div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-pay">How will drinks be paid for?</label><div class="rhg-sel"><select id="rhg-pay"><option value="Drinks package">Prepaid drinks package</option><option value="Bar tab">Bar tab</option><option value="Attendees purchase drinks">Attendees purchase their own</option></select></div><p class="rhg-help" id="rhg-barn"></p></div>
-<div class="rhg-f"><label class="rhg-lb" for="rhg-gst">Expected guests using the bar</label><input class="rhg-in" id="rhg-gst" type="number" min="0" max="10000" inputmode="numeric" value="0"></div>
-<div class="rhg-f rhg-full" id="rhg-bshf" hidden><label class="rhg-lb" for="rhg-bsh">Bar open for (hours) <span class="rhg-hint">Blank = whole event</span></label><input class="rhg-in" id="rhg-bsh" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="Same as the event"></div>
-<div class="rhg-f rhg-full" id="rhg-pkf"><label class="rhg-lb" for="rhg-pkh">Drinks package hours</label><div class="rhg-sel"><select id="rhg-pkh"></select></div>
-<details class="rhg-noprint"><summary>What's in the student drinks package?</summary><div class="rhg-db"><p class="rhg-help" id="rhg-dinc"></p><p class="rhg-help" style="margin-top:6px"><b id="rhg-dpp"></b></p><p class="rhg-help" style="margin-top:6px" id="rhg-dup"></p></div></details>
+<label class="rhg-sw"><span><b>Alcohol served</b><small>Adds security and bar staff.</small></span><input type="checkbox" id="rhg-alc"><i></i></label>
+<label class="rhg-sw"><span><b>Sound</b><small>Microphones, PA or music.</small></span><input type="checkbox" id="rhg-snd"><i></i></label>
+<label class="rhg-sw"><span><b>Screens, visuals or lighting</b><small>Projectors, screens or lights.</small></span><input type="checkbox" id="rhg-scr"><i></i></label>
+<label class="rhg-sw"><span><b>Roundhouse catering</b><small>Food from the student menu.</small></span><input type="checkbox" id="rhg-cat"><i></i></label>
+<label class="rhg-sw rhg-full" id="rhg-tchf" hidden><span><b>AV technician needed</b><small>Only for live streaming or technical shows. Most setups are left for you to run.</small></span><input type="checkbox" id="rhg-tch"><i></i></label>
+<div class="rhg-f rhg-w2" id="rhg-avf" hidden><label class="rhg-lb" for="rhg-av">AV equipment package <span class="rhg-hint" id="rhg-avp"></span></label><div class="rhg-sel"><select id="rhg-av"></select></div><p class="rhg-pk"><b id="rhg-avh"></b> <span id="rhg-avd"></span></p></div>
+<div class="rhg-f rhg-w2" id="rhg-avlf" hidden><span class="rhg-lb">AV technicians</span><p class="rhg-box" id="rhg-avl" style="margin:0"></p></div>
+<div class="rhg-f rhg-w2" id="rhg-payf" hidden><label class="rhg-lb" for="rhg-pay">How will drinks be paid for?</label><div class="rhg-sel"><select id="rhg-pay"><option value="Drinks package">Prepaid drinks package</option><option value="Bar tab">Bar tab</option><option value="Attendees purchase drinks">Attendees buy their own</option></select></div><p class="rhg-help" id="rhg-barn"></p></div>
+<div class="rhg-f" id="rhg-gstf" hidden><label class="rhg-lb" for="rhg-gst">Guests using the bar</label><input class="rhg-in" id="rhg-gst" type="number" min="0" max="10000" inputmode="numeric" placeholder="0"></div>
+<div class="rhg-f" id="rhg-bshf" hidden><label class="rhg-lb" for="rhg-bsh">Bar open (hours) <span class="rhg-hint">Blank = whole event</span></label><input class="rhg-in" id="rhg-bsh" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="Whole event"></div>
+<div class="rhg-f rhg-full" id="rhg-pkf" hidden><label class="rhg-lb" for="rhg-pkh">Drinks package length</label><div class="rhg-sel"><select id="rhg-pkh"></select></div>
+<details class="rhg-mini rhg-noprint"><summary>What's in the drinks package?</summary><div class="rhg-db"><p class="rhg-help" id="rhg-dinc"></p><p class="rhg-help" style="margin-top:6px"><b id="rhg-dpp"></b></p><p class="rhg-help" style="margin-top:6px" id="rhg-dup"></p></div></details>
 <p class="rhg-orange" id="rhg-alcn"></p></div>
-<div class="rhg-f rhg-full" id="rhg-tabf" hidden><label class="rhg-lb" for="rhg-tab">Bar tab amount <span class="rhg-hint">Not covered by the grant</span></label><div class="rhg-cur"><input class="rhg-in" id="rhg-tab" type="number" min="0" step="50" inputmode="decimal" value="0"></div></div>
-<div class="rhg-f rhg-full" id="rhg-ownf" hidden><p class="rhg-box" style="margin:0;background:var(--ob);border-color:var(--o)"><b>Attendee-paid bar.</b> No drinks cost is added to the Club estimate. Bartenders and other required alcohol staffing are still included.</p></div>
+<div class="rhg-f rhg-full" id="rhg-tabf" hidden><label class="rhg-lb" for="rhg-tab">Bar tab amount <span class="rhg-hint">Not covered by the grant</span></label><div class="rhg-cur"><input class="rhg-in" id="rhg-tab" type="number" min="0" step="50" inputmode="decimal" placeholder="0"></div></div>
+<div class="rhg-f rhg-full" id="rhg-ownf" hidden><p class="rhg-help">No drinks cost for your Club. Bar staff are still charged.</p></div>
 </div>
 
-<div class="rhg-step"><span class="rhg-n">3</span><h3 class="rhg-sh">Catering, equipment and quoted extras</h3></div>
-<p class="rhg-help" style="margin:-6px 0 14px">Choose a food style first, then a menu item and quantity. Add as many lines as your event needs.</p>
+<div id="rhg-catw" hidden>
+<div class="rhg-step"><span class="rhg-n">3</span><h3 class="rhg-sh">Catering</h3></div>
 <div class="rhg-lines" id="rhg-lines"></div>
 <button type="button" class="rhg-btn rhg-add" id="rhg-addl">+ Add another menu item</button>
-<span class="rhg-lb" style="margin:26px 0 12px">Equipment and room extras</span>
+</div>
+
+<details class="rhg-more" id="rhg-exd"><summary>+ Add equipment, linen or other costs</summary><div class="rhg-db">
 <div class="rhg-lines" id="rhg-xl"></div>
-<button type="button" class="rhg-btn rhg-add" id="rhg-addx">+ Add another extra</button>
-<details style="margin-top:14px" id="rhg-exd"><summary>Add quoted or custom costs</summary><div class="rhg-db rhg-grid" id="rhg-ex"></div></details>
+<button type="button" class="rhg-btn rhg-add" id="rhg-addx">+ Add another item</button>
+<span class="rhg-lb" style="margin:22px 0 10px">Costs from a Roundhouse quote</span>
+<div class="rhg-grid" id="rhg-ex"></div>
+</div></details>
 
 <div class="rhg-res" aria-live="polite">
 <div id="rhg-warn"></div>
 <h3>Where your budget goes</h3>
 <div id="rhg-drv"></div>
-<h3>Cost breakdown and ways to save</h3>
-<div class="rhg-bd" id="rhg-bd"></div>
-<p class="rhg-info" id="rhg-secn"></p>
-<p class="rhg-info" id="rhg-avn"></p>
+<div class="rhg-bd" id="rhg-bd" style="margin-top:14px"></div>
+<p class="rhg-info" id="rhg-secn" hidden></p>
+<p class="rhg-info" id="rhg-avn" hidden></p>
 <div class="rhg-lr" style="margin-top:14px"><span>Total without grant</span><b id="rhg-r1"></b></div>
 <div class="rhg-lr"><span>Estimated Roundhouse Grant</span><b id="rhg-r2"></b></div>
 <div class="rhg-tot"><img class="rhg-stk rhg-s2" aria-hidden="true" alt="" src="https://cdn.sanity.io/images/n0r2xokl/production/4828db6d4e97846d5a4f666645c70519e34e5f5a-310x338.png?w=200" onerror="this.remove()"><span>Your Club pays with grant</span><b id="rhg-r3"></b></div>
-<p class="rhg-fine" style="margin-top:16px"><b>Planning estimate only.</b> <span id="rhg-plan"></span></p>
+<p class="rhg-fine" style="margin-top:16px"><b id="rhg-disc1"></b> <span id="rhg-disc2"></span> <span id="rhg-plan"></span></p>
 <p class="rhg-fine" id="rhg-upd"></p>
 <div class="rhg-acts">
 <a class="rhg-btn rhg-dk" id="rhg-book" href="#" target="_blank" rel="noopener">Make your booking now</a>
@@ -262,6 +272,7 @@ function hx(v){v=v||0;var d=v%1===0?0:2;return new Intl.NumberFormat('en-AU',{st
 function num(v){var t=Number(v);return isFinite(t)?Math.max(0,t):0}
 function mins(t){var p=String(t||'').split(':').map(Number);return isFinite(p[0]+p[1])?p[0]*60+p[1]:0}
 function hrs(a,b){var n=mins(b)-mins(a);if(n<0)n+=1440;return n/60}
+function span(d){return d%30===0&&d>=30?(d===30?'one month':w(d/30)+' months'):d<=3?(d*24)+' hours':d%7===0?(d===7?'one week':w(d/7)+' weeks'):pl(d,'day')}
 function pl(n,s){return n+' '+s+(n===1?'':'s')}
 function cap(v){return v?v.toLocaleString('en-AU')+' people':'capacity TBC'}
 function groups(){var g=[];D.venues.forEach(function(v){if(g.indexOf(v.group)<0)g.push(v.group)});return g}
@@ -283,14 +294,15 @@ function notice(s,venue,hasCat,today){
 
 function calc(s,today){
   var S=D.staff,venue=D.venues.filter(function(v){return v.name===s.venue})[0]||D.venues[0],av=D.av.filter(function(a){return a.name===s.av})[0]||D.av[0];
-  var live=hrs(s.start,s.end),su=hrs(s.setup,s.start),pd=hrs(s.end,s.pack);
+  var live=hrs(s.start,s.end),su=hrs(s.setup,s.start),pd=hrs(s.end,s.pack),tset=!!(s.setup&&s.start&&s.end&&s.pack);
   var reqSu=venue.large?R.setup_min_large:R.setup_min,reqPd=R.packdown_min;
   var d=Math.max(su,reqSu)+live+Math.max(pd,reqPd),oneDay=Number(R.venue_free_one_day)===1,free=d>0&&d<=R.free_hours;
   var needTech=venue.autoTech||s.tech,techs=needTech?(s.sound?1:0)+(s.screens?1:0):0;
   var em=mins(s.end),late=em>R.security_after_hour*60||(live>0&&em<mins(s.start)),why=[];
   if(s.alcohol)why.push('alcohol is served');if(s.att>=R.security_attendance)why.push('there are '+R.security_attendance+'+ attendees');if(late)why.push('the event goes past '+clock(R.security_after_hour));
   var sec=why.length?Math.max(1,Math.ceil(s.att/S.security.per)):0,secH=sec?Math.max(live,S.security.min):0;
-  var hasItems=s.lines.some(function(l){var c=item(l.item);return !!(c&&(c.perAttendee?s.att>0:l.qty>0))});
+  var LN=s.catering?s.lines:[],avOn=s.sound||s.screens,avP=avOn?av.price:0;
+  var hasItems=LN.some(function(l){var c=item(l.item);return !!(c&&(c.perAttendee?s.att>0:l.qty>0))});
   var nb=notice(s,venue,s.catering||hasItems,today);
   var pkg=s.pay==='Drinks package',svc=(s.barHours>0?s.barHours:live)+R.bar_setup_hours+R.bar_packdown_hours;
   var sup=s.alcohol&&s.pay==='Bar tab'?1:0,supH=sup?Math.max(svc,S.supervisor.min):0;
@@ -305,7 +317,7 @@ function calc(s,today){
    {category:'Venue',item:free?venue.name+' · '+w(R.free_hours)+'-hour free Club hire applied':venue.name+' student venue hire = '+hx(venue.price),amount:free?0:venue.price,
     why:free?'The '+d+'-hour venue window is within the '+w(R.free_hours)+' free Roundhouse venue hours available to Clubs each week.':'The '+d+'-hour venue window exceeds the '+w(R.free_hours)+' free weekly Club hours, so the full student venue hire price is included.',
     reduce:'Keep the total venue window within '+w(R.free_hours)+' hours where practical, or choose a smaller room that still fits your audience.'},
-   {category:'AV equipment',item:av.name+' = '+hx(av.price),amount:av.price,why:av.price?'This is the student price for the selected equipment package. AV equipment is not supplied free.':'No AV equipment package is selected.',reduce:'Use only the sound, lighting and screens the event genuinely needs.'},
+   {category:'AV equipment',item:av.name+' = '+hx(avP),amount:avP,why:avP?'This is the student price for the selected equipment package. AV equipment is not supplied free.':'No AV equipment package is selected.',reduce:'Use only the sound, lighting and screens the event genuinely needs.'},
    {category:'AV labour',item:pl(techs,'AV technician')+' × '+avH+' hours × '+hx(S.av.rate)+'/hour = '+hx(avA),amount:avA,
     why:techs===2?'Sound plus screens, visuals or lighting need two AV technicians for the full venue window. AV technicians have a '+w(S.av.min)+'-hour minimum call, so '+avH+' hours are charged.':techs===1?'One AV element needs one technician for the full venue window. AV technicians have a '+w(S.av.min)+'-hour minimum call, so '+avH+' hours are charged.':(s.sound||s.screens)?'No technician is added. Portable AV in this room is usually set up and left for you. Turn on AV technician needed for live streaming or technical shows.':'No sound, screens, visuals or lighting are selected.',
     reduce:'Reduce the time the venue is occupied, or simplify the event to one AV element if appropriate.'},
@@ -320,7 +332,7 @@ function calc(s,today){
    {category:'Drinks',item:dDesc,amount:drinks,
     why:s.alcohol?(s.pay==='Drinks package'?'The package price is multiplied by the number of guests. Alcohol is not covered by the Roundhouse Grant.':s.pay==='Bar tab'?"The Club's selected bar tab is added in full and is not covered by the Roundhouse Grant.":'Attendees pay for their own drinks, so there is no Club drinks cost. Required bar staffing is still included.'):'No alcohol is selected.',
     reduce:'Choose attendee-paid drinks, lower the bar tab, shorten the package or run an alcohol-free event.'}];
-  s.lines.forEach(function(l){var c=item(l.item);if(!c)return;var n=c.perAttendee?s.att:l.qty,a=n*c.price;
+  LN.forEach(function(l){var c=item(l.item);if(!c)return;var n=c.perAttendee?s.att:l.qty,a=n*c.price;
     L.push({category:'Catering',item:n+' '+c.unit+(n===1?'':'s')+' × '+hx(c.price)+'/'+c.unit+' for '+c.name+' = '+hx(a),amount:a,
      why:c.perAttendee?'This package is charged for all '+s.att+' expected attendees. '+(c.description||''):'The selected quantity is multiplied by the student price. Minimum order: '+pl(c.minimum,c.unit)+'. '+(c.description||''),
      reduce:c.perAttendee?'Lower the catered attendance only if it accurately reflects how many people need food, or compare the package with item-by-item catering.':'Choose fewer varieties, order closer to expected attendance and avoid exceeding minimums unnecessarily.'})});
@@ -336,42 +348,45 @@ function calc(s,today){
   if(nb.isCateringLate&&nb.cateringRequirement)W.push('The selected date is too close to meet the catering deadline. '+nb.cateringRequirement);
   if(venue.capacity&&s.att>venue.capacity)W.push('Attendance is above the listed capacity for '+venue.name+'.');
   if(!venue.capacity)W.push('The capacity for '+venue.name+' still needs to be confirmed with Roundhouse.');
-  s.lines.forEach(function(l){var c=item(l.item),n=c&&c.perAttendee?s.att:l.qty;if(c&&n>0&&n<c.minimum)W.push(c.name+' is below the listed minimum order of '+c.minimum+' '+c.unit+'s.')});
+  LN.forEach(function(l){var c=item(l.item),n=c&&c.perAttendee?s.att:l.qty;if(c&&n>0&&n<c.minimum)W.push(c.name+' is below the listed minimum order of '+c.minimum+' '+c.unit+'s.')});
   if(s.alcohol&&!s.guests)W.push('Alcohol is selected but expected bar guests are zero, so staffing may be underestimated.');
   if(s.alcohol&&s.pay==='Drinks package'&&!s.pkgHours)W.push('A drinks package is selected but the package duration is zero.');
   if(s.alcohol&&s.pay==='Bar tab'&&!s.tab)W.push('A bar tab is selected but the tab amount is zero.');
   if((s.sound||s.screens)&&!av.price&&!(s.items||[]).some(function(l){var x=extra(l.item);return x&&x.category==='AV equipment'&&l.qty>0}))W.push('Sound, screens, visuals or lighting are selected but no AV equipment is included.');
+  if(!tset)W.push('Add your set-up, event and pack-down times to see staffing costs.');
+  else{
   if(su<reqSu)W.push('This event needs at least '+pl(reqSu,'hour')+' of set-up time before it starts.');
   if(pd<reqPd)W.push('All events need at least '+(reqPd===1?'one hour':pl(reqPd,'hour'))+' of pack-down time after they finish.');
-  if(d<=0||live<=0)W.push('Check your times. The calculator needs a valid bump-in, event and departure window.');
+  if(d<=0||live<=0)W.push('Check your times. The calculator needs a valid bump-in, event and departure window.');}
   if(su>12||pd>12)W.push('Your event times may be out of order. Please check bump-in, event start, event end and departure.');
-  return{secWhy:why,needTech:needTech,venue:venue,av:av,notice:nb,setUpHours:su,liveEventHours:live,packDownHours:pd,requiredSetUp:reqSu,setUpTooShort:su<reqSu,packDownTooShort:pd<reqPd,staffHours:d,avTechs:techs,avHours:avH,securityCount:sec,lines:L,totalWithout:total,totalWith:withG,alcoholCost:inel,eligibleCost:eligible,grant:grant,drivers:drv,warnings:W}}
+  return{tset:tset,secWhy:why,needTech:needTech,venue:venue,av:av,notice:nb,setUpHours:su,liveEventHours:live,packDownHours:pd,requiredSetUp:reqSu,setUpTooShort:tset&&su<reqSu,packDownTooShort:tset&&pd<reqPd,staffHours:d,avTechs:techs,avHours:avH,securityCount:sec,lines:L,totalWithout:total,totalWith:withG,alcoholCost:inel,eligibleCost:eligible,grant:grant,drivers:drv,warnings:W}}
 
 var DEF={name:'My Club event',date:'',group:'',venue:'',att:300,setup:'16:00',start:'18:00',end:'22:00',pack:'23:00',alcohol:false,sound:true,screens:true,catering:false,tech:false,barHours:0,items:[{item:'',qty:0}],pay:'Drinks package',guests:0,pkgHours:0,tab:0,av:'Main Room conference/dinner',lines:[{style:'',item:'',qty:0}],extras:[{label:'',cost:0},{label:'',cost:0}]};
+function blank(){var s=fresh();s.name='';s.att=0;s.setup=s.start=s.end=s.pack='';s.sound=s.screens=false;s.av=D.av.filter(function(a){return !a.price})[0].name;return s}
 function fresh(){var s=JSON.parse(JSON.stringify(DEF));s.group=D.venues[0].group;s.venue=D.venues[0].name;if(!D.av.some(function(a){return a.name===s.av}))s.av=D.av[0].name;return s}
 function opt(v,t,sel){return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(t)+'</option>'}
 
 function setup(){
-  G('grp').innerHTML=groups().map(function(g){var v=inGroup(g);return opt(g,g+' · '+(v.length===1?cap(v[0].capacity):'capacity varies'))}).join('');
-  G('av').innerHTML=D.av.map(function(a){return opt(a.name,a.name+' · '+hx(a.price))}).join('');
+  G('grp').innerHTML=groups().map(function(g){var v=inGroup(g);return opt(g,g)}).join('');
+  G('av').innerHTML=D.av.map(function(a){return opt(a.name,a.name)}).join('');
   G('pkh').innerHTML=opt('0','No package')+Object.keys(D.drinks).sort(function(a,b){return a-b}).map(function(h){return opt(h,pl(Number(h),'hour')+' · '+hx(D.drinks[h])+' pp')}).join('');
   G('nlist').innerHTML=[R.notice_1,R.notice_2,R.notice_3,R.notice_4].filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
-  G('sun').textContent=R.setup_note;G('pdn').textContent=R.packdown_note;G('wk').textContent=R.weekend_warning;
+  G('sun').textContent='Set-up: at least '+pl(R.setup_min,'hour')+' ('+pl(R.setup_min_large,'hour')+' for Main Room or full venue).';G('pdn').textContent='Pack-down: at least '+pl(R.packdown_min,'hour')+' after the event.';G('wk').textContent=R.weekend_warning;
   var dc=String(R.disclaimer||''),i=dc.indexOf('.')+1;G('disc1').textContent=dc.slice(0,i);G('disc2').textContent=dc.slice(i);
   G('plan').textContent=R.planning_note;G('alcn').textContent=R.alcohol_note;G('dinc').textContent=R.drinks_includes;G('dup').textContent=R.drinks_upgrade;
   G('dpp').textContent='Per person: '+Object.keys(D.drinks).map(function(h){return pl(Number(h),'hr')+' '+hx(D.drinks[h])}).join(' · ');
   G('barn').textContent='Bartenders: one per '+D.staff.bar.per+' bar guests for bar service time plus set-up and pack-down, minimum '+w(D.staff.bar.min)+'-hour call. Included in drinks packages. A bar tab also adds a Food & Beverage Supervisor.';
   G('max').textContent='Maximum '+hx(R.grant_max);G('book').href=R.booking_url;
   if(R.rates_updated)G('upd').textContent='Roundhouse student prices, rates last updated '+R.rates_updated+'.';
-  load(fresh())}
+  load(blank())}
 
 function load(s){ST=s;
-  G('name').value=s.name;G('date').value=s.date;G('grp').value=s.group;G('att').value=s.att;G('start').value=s.start;G('end').value=s.end;G('setup').value=s.setup;G('pack').value=s.pack;
+  G('name').value=s.name;G('date').value=s.date;G('grp').value=s.group;G('att').value=s.att||'';G('start').value=s.start;G('end').value=s.end;G('setup').value=s.setup;G('pack').value=s.pack;
   G('alc').checked=s.alcohol;G('snd').checked=s.sound;G('scr').checked=s.screens;G('cat').checked=s.catering;G('tch').checked=s.tech;G('bsh').value=s.barHours||'';G('pay').value=s.pay;G('gst').value=s.guests;G('pkh').value=String(s.pkgHours);G('tab').value=s.tab;G('av').value=s.av;
   cfg();lines();xlines();extras();G('exd').open=false;draw()}
 
 function cfg(){var v=inGroup(ST.group);G('cfgf').hidden=v.length<2;
-  if(v.length>1)G('cfg').innerHTML=v.map(function(x){return opt(x.name,x.name+' · '+cap(x.capacity),ST.venue)}).join('')}
+  if(v.length>1)G('cfg').innerHTML=v.map(function(x){return opt(x.name,x.name,ST.venue)}).join('')}
 
 function lines(){var st=styles(),one=ST.lines.length===1;
   G('lines').innerHTML=ST.lines.map(function(l,i){var c=item(l.item),its=D.catering.filter(function(x){return x.style===l.style});
@@ -399,24 +414,24 @@ function draw(){var s=ST,r=calc(s),nb=r.notice,st=s.name||'Your event';
   G('r1').textContent=hx(r.totalWithout);G('r2').textContent='− '+hx(r.grant);G('r3').textContent=hx(r.totalWith);
   G('prl').textContent=st+(s.date?' · '+s.date.split('-').reverse().join('/'):'')+' · '+r.venue.name+' · '+s.att+' attendees · Printed '+new Date().toLocaleDateString('en-AU');
   cls(G('nbox'),'rhg-late',nb.isLate);G('nlate').hidden=!nb.isLate;
-  var dd=nb.daysUntilEvent===null?'':' You currently have '+pl(Math.max(0,nb.daysUntilEvent),'day')+' before the event.';
-  G('nfor').textContent='For this event: '+nb.requirement+(nb.cateringRequirement?' '+nb.cateringRequirement:'')+dd;
+  var dd=nb.daysUntilEvent===null?'':' You have '+pl(Math.max(0,nb.daysUntilEvent),'day')+'.';
+  G('nfor').textContent='Book at least '+span(nb.requiredDays)+' ahead.'+(nb.cateringRequirement?' Catering locked in '+span(R.catering_notice_days)+' before.':'')+dd;
   cls(G('date'),'rhg-bad',nb.isBookingLate);G('date').setAttribute('aria-invalid',nb.isBookingLate);G('wk').hidden=!nb.isFridayToSunday;
   G('caph').textContent=cap(r.venue.capacity);G('caph2').textContent=cap(r.venue.capacity);
   var over=!!(r.venue.capacity&&s.att>r.venue.capacity);cls(G('att'),'rhg-bad',over);G('att').setAttribute('aria-invalid',over);G('cape').hidden=!over;
   if(over)G('cape').textContent='This is above the listed '+r.venue.capacity.toLocaleString('en-AU')+'-person capacity for '+r.venue.name+'.';
   cls(G('setup'),'rhg-bad',r.setUpTooShort);cls(G('sun'),'rhg-nb',r.setUpTooShort);cls(G('pack'),'rhg-bad',r.packDownTooShort);cls(G('pdn'),'rhg-nb',r.packDownTooShort);
   G('h1').textContent=pl(r.setUpHours,'hour');G('h2').textContent=pl(r.liveEventHours,'hour');G('h3').textContent=pl(r.packDownHours,'hour');
-  G('avd').textContent=r.av.description;G('avl').textContent=r.avTechs?pl(r.avTechs,'technician')+' for '+r.avHours+' hours. AV technicians have a minimum '+w(D.staff.av.min)+'-hour call.':(s.sound||s.screens)&&!r.needTech?'No technician. Portable AV is usually set up and left for you.':'No technician needed.';
-  ['pay','gst','pkh','tab','bsh'].forEach(function(k){G(k).disabled=!s.alcohol});G('tchf').hidden=!!r.venue.autoTech;G('bshf').hidden=!s.alcohol||s.pay==='Drinks package';
-  G('pkf').hidden=s.pay!=='Drinks package';G('tabf').hidden=s.pay!=='Bar tab';G('ownf').hidden=s.pay!=='Attendees purchase drinks';
-  G('warn').innerHTML=r.warnings.length?'<div class="rhg-warn"><b>Check before relying on this estimate</b><ul>'+r.warnings.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'<p class="rhg-ok"><b>No obvious input issues.</b> Roundhouse still needs to confirm the final quote and operating requirements.</p>';
+  G('avp').textContent=hx(r.av.price);G('avh').textContent=r.av.name+' · '+hx(r.av.price)+'.';G('avd').textContent=r.av.description;G('avl').textContent=r.avTechs?pl(r.avTechs,'technician')+' for '+r.avHours+' hours. AV technicians have a minimum '+w(D.staff.av.min)+'-hour call.':(s.sound||s.screens)&&!r.needTech?'No technician. Portable AV is usually set up and left for you.':'No technician needed.';
+  var av2=s.sound||s.screens;G('avf').hidden=G('avlf').hidden=!av2;G('tchf').hidden=!av2||!!r.venue.autoTech;G('payf').hidden=G('gstf').hidden=!s.alcohol;G('catw').hidden=!s.catering;G('bshf').hidden=!s.alcohol||s.pay==='Drinks package';
+  G('pkf').hidden=!s.alcohol||s.pay!=='Drinks package';G('tabf').hidden=!s.alcohol||s.pay!=='Bar tab';G('ownf').hidden=!s.alcohol||s.pay!=='Attendees purchase drinks';
+  var wl=r.warnings.filter(function(x){return x.indexOf("Add your set-up")!==0});document.querySelector(".rhg-hrs").hidden=!r.tset;G('warn').innerHTML=!r.tset&&!wl.length?'<p class="rhg-ok">Add your set-up, event and pack-down times to see staffing costs.</p>':r.warnings.length?'<div class="rhg-warn"><b>Check before relying on this estimate</b><ul>'+r.warnings.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'<p class="rhg-ok"><b>No obvious input issues.</b> Roundhouse still needs to confirm the final quote and operating requirements.</p>';
   var he=r.drivers.filter(function(x){return x.amount>0});
-  G('drv').innerHTML=he.length?'<div class="rhg-bar" role="img" aria-label="Percentage of total cost by category">'+he.map(function(x){return '<i style="width:'+(x.percentage*100)+'%;background:'+esc(x.colour)+'" title="'+esc(x.category)+': '+Math.round(x.percentage*100)+'%"></i>'}).join('')+'</div><div class="rhg-leg">'+he.map(function(x){return '<div class="rhg-lg"><span><i class="rhg-dot" style="background:'+esc(x.colour)+'"></i>'+esc(x.category)+'</span><em>'+hx(x.amount)+' · '+Math.round(x.percentage*100)+'%</em></div>'}).join('')+'</div>':'<p class="rhg-help">Add event details to see the budget breakdown.</p>';
+  G('drv').innerHTML=he.length?'<div class="rhg-bar" role="img" aria-label="Percentage of total cost by category">'+he.map(function(x){return '<i style="width:'+(x.percentage*100)+'%;background:'+esc(x.colour)+'" title="'+esc(x.category)+': '+Math.round(x.percentage*100)+'%"></i>'}).join('')+'</div>':'<p class="rhg-help">Add event details to see the budget breakdown.</p>';
   var open={};[].forEach.call(G('bd').querySelectorAll('details'),function(d){if(d.open)open[d.getAttribute('data-c')]=1});
   var bh=he.map(function(x){var t=r.lines.filter(function(l){return l.category===x.category&&l.amount>0}),rd=[];t.forEach(function(l){if(rd.indexOf(l.reduce)<0)rd.push(l.reduce)});
     var ne=D.categories.some(function(c){return c.category===x.category&&!c.eligible});
-    return '<details data-c="'+esc(x.category)+'"'+(open[x.category]?' open':'')+'><summary><span>'+esc(x.category)+'<small>'+hx(x.amount)+' · '+Math.round(x.percentage*100)+'% of total budget'+(ne?' · not covered by the grant':'')+'</small></span></summary><div class="rhg-db">'+
+    return '<details data-c="'+esc(x.category)+'"'+(open[x.category]?' open':'')+'><summary><span><i class="rhg-dot" style="display:inline-block;margin-right:8px;background:'+esc(x.colour)+'"></i>'+esc(x.category)+'<small>'+hx(x.amount)+' · '+Math.round(x.percentage*100)+'% of total budget'+(ne?' · not covered by the grant':'')+'</small></span></summary><div class="rhg-db">'+
     t.map(function(l){return '<div class="rhg-row"><span>'+esc(l.item)+'</span><b>'+hx(l.amount)+'</b></div>'}).join('')+
     '<div class="rhg-why rhg-wb"><b>How this is calculated</b><ul>'+t.map(function(l){return '<li>'+esc(l.why)+'</li>'}).join('')+'</ul></div>'+
     '<div class="rhg-why rhg-wg"><b>Ways to reduce this cost</b><ul>'+rd.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></details>'}).join('');if(bh!==G('bd').innerHTML)G('bd').innerHTML=bh;
@@ -443,7 +458,7 @@ root.addEventListener('click',function(e){var t=e.target,ln=t.closest('.rhg-line
   else if(ln&&t.getAttribute('data-k')==='xdel'&&ST.items.length>1){ST.items.splice(+ln.getAttribute('data-x'),1);xlines();draw()}
   else if(t.id==='rhg-addx'){ST.items.push({item:'',qty:0});xlines();draw()}
   else if(t.id==='rhg-addl'){ST.lines.push({style:'',item:'',qty:0});lines();draw()}
-  else if(t.id==='rhg-reset'){load(fresh())}
+  else if(t.id==='rhg-reset'){load(blank())}
   else if(t.id==='rhg-print'){window.print()}});
 var prevTitle=document.title,openBefore=[];
 addEventListener('beforeprint',function(){document.title='Roundhouse grant estimate - '+(ST&&ST.name||'Club event');openBefore=[];[].forEach.call(root.querySelectorAll('details'),function(d){if(!d.open){openBefore.push(d);d.open=true}})});
