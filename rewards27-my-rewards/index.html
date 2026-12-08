@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arc Rewards: My Rewards</title>
+<meta name="robots" content="noindex">
+<!-- Rewards 2.0 (2027) login portal: points, Clubs and the store in one page. Hosted page for the Rubric Embed module.
+     Data: arc-rewards-connector Worker (/login/start, /login/verify, /logout, /me, /store, /redeem).
+     Nothing personal shows until the student enters the 6-digit code emailed to z{zID}@ad.unsw.edu.au.
+     The session token lives in a JS variable only (no browser storage), so a refresh means logging in again. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0C1E24;--g:#7AC143;--g20:#E4F3D9;--g40:#CAE6B4;--egg:#F7F4E7;--m:#3D4B50;--r:#9EA5A7}
+html,body{margin:0;padding:0 16px;background:transparent}
+.r7{position:relative;max-width:820px;margin:48px auto 32px;color:var(--k);display:flex;flex-direction:column;gap:16px}
+.r7 *{box-sizing:border-box;font-family:gotham,"Gotham HTF",Montserrat,Arial,sans-serif;letter-spacing:normal;color:inherit}
+.r7 [hidden]{display:none!important}
+.r7-card{position:relative;background:#fff;border:1px solid var(--k);border-radius:24px;padding:22px}
+.r7-h{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:inline-block;padding:5px 12px;border-radius:20px;background:var(--k);color:#fff;margin:0 0 14px}
+.r7-lb{display:block;font-size:var(--font-size-base,17px);font-weight:700;margin:0 0 8px}
+.r7-in{width:100%;padding:14px 18px;font-size:18px;font-weight:700;background:#fff;border:1px solid var(--k);border-radius:14px;outline:0;appearance:none;transition:.3s}
+.r7-in:focus{border-color:var(--g);box-shadow:0 0 0 3px var(--g20)}
+.r7-code{letter-spacing:.3em;text-align:center}
+.r7-row{display:flex;gap:10px;margin:0}
+.r7-row .r7-in{flex:1;min-width:0}
+.r7-go{flex:0 0 auto;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:0 18px;min-height:52px;border:1px solid var(--k);border-radius:14px;background:var(--k);color:#fff;cursor:pointer;transition:.3s}
+.r7-go:hover{background:var(--g);color:var(--k)}
+.r7-go[disabled]{opacity:.5;cursor:default}
+.r7-go.lt{background:#fff;color:var(--k)}
+.r7-go.lt:hover{background:var(--g20)}
+.r7-go.sm{min-height:40px;padding:0 14px}
+.r7-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.r7-hint{font-size:14px;line-height:1.4;color:var(--m);margin:8px 0 0}
+.r7-p{font-size:16px;line-height:1.4;margin:12px 0 0}
+.r7-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+#r7-me .r7-top{padding-right:76px}
+.r7-hi{font-size:20px;font-weight:700;margin:0}
+.r7-li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px dotted var(--r);font-size:16px}
+.r7-li:last-child{border-bottom:0}
+.r7-li b{white-space:nowrap;font-size:18px;font-weight:700}
+.r7-li span{min-width:0;overflow-wrap:anywhere}
+.r7-tot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--g);border-radius:14px}
+.r7-tot span{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.r7-tot b{font:700 40px/1 gothamCondensed,"Gotham Condensed",Montserrat,"Arial Narrow",sans-serif;white-space:nowrap}
+.r7-tot small{font-size:18px;font-weight:700}
+.r7-box{margin:14px 0 0;background:var(--egg);border-radius:20px;padding:16px 18px}
+.r7-pill{font-size:14px!important;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:20px;background:var(--k);color:#fff!important}
+.r7-bar{height:12px;border:1px solid var(--k);border-radius:8px;background:#fff;overflow:hidden;margin:4px 0 0}
+.r7-bar i{display:block;height:100%;background:var(--g)}
+.r7-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.r7-two.one{grid-template-columns:1fr}
+.r7-cn{font-size:var(--font-size-base,17px);font-weight:700;margin:0 0 4px;overflow-wrap:anywhere}
+.r7-err{font-size:16px;line-height:1.4;background:var(--egg);border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.r7-err a,.r7-p a,.r7-hint a{font-weight:700}
+.r7-test{font-size:14px;background:#FFF3B3;border:1px solid var(--k);border-radius:14px;padding:10px 14px;margin:12px 0 0}
+.r7-sel{position:relative;margin:12px 0 0}
+.r7-sel::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--k);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.r7-sel .r7-in{padding-right:44px;cursor:pointer}
+.r7-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.r7-k{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:11px 18px;border:1px solid var(--k);border-radius:20px;background:#fff;cursor:pointer;transition:.3s}
+.r7-k:hover{background:var(--g20)}
+.r7-k.dk{background:var(--k);color:#fff}
+.r7-n{font-size:16px;line-height:1.4;color:var(--m);margin:0}
+.r7-note{font-size:16px;line-height:1.4;background:var(--egg);border-radius:14px;padding:14px 16px;margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.r7-grid{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.r7-it{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;height:100%;text-align:left;background:#fff;border:1px solid var(--k);border-radius:20px;padding:16px;cursor:pointer;transition:box-shadow .3s}
+.r7-it:hover{box-shadow:0 0 0 4px var(--g40)}
+.r7-it.ok{border-color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.r7-it.ok:hover{box-shadow:inset 0 0 0 2px var(--g),0 0 0 4px var(--g40)}
+.r7-it.off{background:#FAFAF7;border-color:var(--r);cursor:default;box-shadow:none}
+.r7-it.vw{cursor:default}.r7-it.vw:hover{box-shadow:none}
+.r7-it.off .r7-nm,.r7-it.off .r7-cost,.r7-it.off .r7-sub{color:var(--m)}
+.r7-it.sel{box-shadow:inset 0 0 0 2px var(--g),0 0 0 4px var(--g40)}
+.r7-tags{display:flex;flex-wrap:wrap;gap:6px}
+.r7-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:20px;background:var(--egg);border:1px solid var(--k)}
+.r7-tag.f{background:var(--g);border-color:var(--g)}
+.r7-tag.w{background:#FFD100;border-color:#FFD100}
+.r7-tag.d{background:var(--k);color:#fff}
+.r7-nm{font-size:var(--font-size-base,17px);font-weight:700;line-height:1.3}
+.r7-cost{font-size:18px;font-weight:700}
+.r7-sub{font-size:14px;line-height:1.35;color:var(--m)}
+.r7-done{background:var(--egg)}
+.r7-big{font:700 34px/1.05 gothamCondensed,"Gotham Condensed",Montserrat,"Arial Narrow",sans-serif;margin:0 0 6px}
+.r7-sk{position:absolute;z-index:1;pointer-events:none;width:84px;top:-40px;right:8px;transform:rotate(-8deg)}
+.r7-a{animation:r7-a .4s backwards}
+@keyframes r7-a{from{opacity:0;transform:translateY(10px)}}
+.r7-z{display:block;background:#ECE9DD;border-radius:8px;animation:r7-pulse 1.4s ease-in-out infinite}
+@keyframes r7-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.r7-zc{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #E3E0D3;border-radius:20px;padding:16px}
+.r7-zp{width:90px;height:22px;border-radius:20px}.r7-zt{height:18px;width:85%}.r7-z1{height:16px;width:40%}.r7-z2{height:14px;width:70%}
+.r7-zn{display:inline-block;width:130px;height:16px;vertical-align:middle}
+.r7-zr{display:flex;align-items:center;gap:14px;padding:12px 0}
+.r7-zm{height:16px;flex:1;max-width:240px}.r7-zv{height:16px;width:64px;margin-left:auto}
+.r7-zg{height:66px;border-radius:14px;margin-top:6px;background:#DDEFD0}
+.r7-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.r7-z,.r7-a{animation:none}}
+@media (max-width:640px){#r7-me .r7-top{padding-right:56px}.r7-two{grid-template-columns:1fr}.r7-card{padding:18px;border-radius:20px}.r7-sk{width:64px;top:-32px}.r7-tot b{font-size:34px}.r7-tot{flex-wrap:wrap}.r7-row{flex-wrap:wrap}.r7-row .r7-in{flex-basis:100%}.r7-row .r7-go{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<div class="r7">
+<img class="r7-sk" alt="" aria-hidden="true" src="https://cdn.sanity.io/images/n0r2xokl/production/b1ec244423ba9c6768882442bf326974194f8546-857x855.png?w=200" onerror="this.remove()">
+
+<section class="r7-card r7-a" id="r7-login">
+<form id="r7-f1">
+<label class="r7-lb" for="r7-z">Log in to see your points</label>
+<div class="r7-row"><input class="r7-in" id="r7-z" inputmode="numeric" autocomplete="username" placeholder="Your zID"><button class="r7-go" type="submit" id="r7-send">Email me a code</button></div>
+<p class="r7-hint">7 digits, with or without the z. We'll email a 6-digit code to your UNSW student email.</p>
+</form>
+<form id="r7-f2" hidden>
+<p class="r7-p" style="margin-top:0" id="r7-sent"></p>
+<p class="r7-test" id="r7-mock" hidden></p>
+<label class="r7-lb" for="r7-code" style="margin-top:14px">6-digit code</label>
+<div class="r7-row"><input class="r7-in r7-code" id="r7-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="r7-go" type="submit" id="r7-ok">Log in</button></div>
+<p class="r7-hint">Can't see it? Check your junk folder.</p>
+<div class="r7-btns"><button class="r7-go lt sm" type="button" id="r7-re">Send a new code</button><button class="r7-go lt sm" type="button" id="r7-back">Use a different zID</button></div>
+</form>
+<div id="r7-le" aria-live="polite"></div>
+</section>
+
+<section class="r7-card r7-a" id="r7-me" hidden aria-live="polite"></section>
+
+<section class="r7-card r7-a" id="r7-c" hidden aria-live="polite">
+<span class="r7-h">Checkout</span>
+<div class="r7-li"><span id="r7-cn"></span><b id="r7-cp"></b></div>
+<div class="r7-sel" id="r7-cw" hidden><label class="r7-sr" for="r7-cc">Which Club?</label><select class="r7-in" id="r7-cc"></select></div>
+<div class="r7-li"><span id="r7-cl">Points left after</span><b id="r7-ca"></b></div>
+<p class="r7-p" id="r7-cf"></p>
+<div class="r7-btns"><button class="r7-go" type="button" id="r7-buy">Redeem now</button><button class="r7-go lt" type="button" id="r7-x">Cancel</button></div>
+<div id="r7-ce" role="alert"></div>
+</section>
+
+<section class="r7-card r7-done r7-a" id="r7-d" hidden aria-live="polite">
+<p class="r7-big">It's yours!</p>
+<div class="r7-li"><span>Reward</span><b id="r7-dr"></b></div>
+<div class="r7-li"><span>Reference</span><b id="r7-di"></b></div>
+<div class="r7-li"><span id="r7-dk">Points left</span><b id="r7-dl"></b></div>
+<p class="r7-p" id="r7-dn"></p>
+<div class="r7-btns"><button class="r7-go" type="button" id="r7-again">Back to the store</button></div>
+</section>
+
+<div class="r7-tabs" id="r7-tabs"></div>
+<div id="r7-pr"></div>
+<p class="r7-n" id="r7-n" role="status"><span class="r7-sr">Loading the store...</span><i class="r7-z r7-zn"></i></p>
+<ul class="r7-grid" id="r7-l" aria-busy="true"><li class="r7-zc" aria-hidden="true"><i class="r7-z r7-zp"></i><i class="r7-z r7-zt"></i><i class="r7-z r7-z1"></i><i class="r7-z r7-z2"></i></li><li class="r7-zc" aria-hidden="true"><i class="r7-z r7-zp" style="animation-delay:.12s"></i><i class="r7-z r7-zt" style="animation-delay:.12s"></i><i class="r7-z r7-z1" style="animation-delay:.12s"></i><i class="r7-z r7-z2" style="animation-delay:.12s"></i></li><li class="r7-zc" aria-hidden="true"><i class="r7-z r7-zp" style="animation-delay:.24s"></i><i class="r7-z r7-zt" style="animation-delay:.24s"></i><i class="r7-z r7-z1" style="animation-delay:.24s"></i><i class="r7-z r7-z2" style="animation-delay:.24s"></i></li><li class="r7-zc" aria-hidden="true"><i class="r7-z r7-zp" style="animation-delay:.36s"></i><i class="r7-z r7-zt" style="animation-delay:.36s"></i><i class="r7-z r7-z1" style="animation-delay:.36s"></i><i class="r7-z r7-z2" style="animation-delay:.36s"></i></li><li class="r7-zc" aria-hidden="true"><i class="r7-z r7-zp" style="animation-delay:.48s"></i><i class="r7-z r7-zt" style="animation-delay:.48s"></i><i class="r7-z r7-z1" style="animation-delay:.48s"></i><i class="r7-z r7-z2" style="animation-delay:.48s"></i></li><li class="r7-zc" aria-hidden="true"><i class="r7-z r7-zp" style="animation-delay:.6s"></i><i class="r7-z r7-zt" style="animation-delay:.6s"></i><i class="r7-z r7-z1" style="animation-delay:.6s"></i><i class="r7-z r7-z2" style="animation-delay:.6s"></i></li></ul>
+</div>
+<script>
+(function(){
+/* window.R7_API is only for local testing. Nothing sets it on the live page. */
+var API=window.R7_API||'https://arc-rewards-connector.clubs-9f6.workers.dev';
+/* Earn board page link for students with no points yet. The link only shows once this starts with http. */
+var EARN_URL='[EARN BOARD URL]';
+/* Tier thresholds, same as TIERS in worker/rewards-connector.js. Only used to draw the progress bar. */
+var TIERS=[50,100,200,300];
+var DOWN='Rewards is taking a quick breather. Try again in a few minutes, or email <a href="mailto:clubs@arc.unsw.edu.au" target="_top">clubs@arc.unsw.edu.au</a> if it keeps happening.';
+var ENDED='Your session has ended, so we\'ve logged you out to keep your points safe. Pop your zID in to log in again.';
+/* What happens next, by the reward's Fulfilment value. Collection details match the 02-collect email. */
+var NEXT={
+  'Instant code':'Your code is on its way to {email}. It should land within [VOUCHER EMAIL TIME, e.g. 15 MINUTES]. Check your junk folder too!',
+  'Collect':'We\'ll email {email} a QR code when it\'s ready, usually within [COLLECTION LEAD TIME]. Show it at the Arc Front Desk (just to the left of the Basser Steps, the Rainbow Steps) to pick it up: 9am to 6pm in term, 9am to 5pm in breaks.',
+  '':'We\'ll email {email} with the next steps within [FULFILMENT TIME].'
+};
+var CLUB_NEXT='The Clubs team will be in touch about next steps within [FULFILMENT TIME].';
+var NO_CLUB_EMAIL='[NO CLUB EMAIL MESSAGE, e.g. ASK YOUR PRESIDENT TO ADD ONE]';
+var CLOSED='The Rewards Store is closed for a little while. Your points are safe, so check back soon!';
+var CLUB_HOW='Club rewards are paid for with Club points and redeemed by your Club execs. [HOW CLUB EXECS REDEEM]';
+var token=null,zid='',me=null,st=null,tab='Individual',pick=null,timer=0,SKEL=G('l').innerHTML;
+var LOAD='<div class="r7-zr"><i class="r7-z r7-zm"></i><i class="r7-z r7-zv"></i></div><i class="r7-z r7-zg"></i><span class="r7-sr" role="status">Loading your points...</span>';
+function G(i){return document.getElementById('r7-'+i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function n(v){return Number(v||0).toLocaleString('en-AU')}
+function pts(v){return n(v)+' point'+(v===1?'':'s')}
+/* Every Worker call. Authed calls send the token; a 401 with loggedOut ends the session everywhere. */
+function call(path,body,auth){
+  var o={method:body?'POST':'GET',headers:{},cache:auth?'no-store':'default'};
+  if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body)}
+  if(auth&&token)o.headers.Authorization='Bearer '+token;
+  return fetch(API+path,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+    if(r.ok)return j;
+    var e=Error(r.status<500&&j.error||'');e.down=r.status>=500||!j.error;e.status=r.status;
+    if(j.storeClosed){e.closed=true;e.down=false}
+    if(r.status===401&&j.loggedOut&&auth){end(ENDED);e.ended=true}
+    throw e})},function(){var e=Error('');e.down=true;throw e})}
+function msg(id,e){G(id).innerHTML=e?'<p class="r7-err">'+(typeof e==='string'?e:e.down?DOWN:esc(e.message))+'</p>':''}
+function email(){return 'z'+zid+'@ad.unsw.edu.au'}
+function next(f){return esc((NEXT[f]||NEXT['']).replace('{email}',email()))}
+
+/* ---------- Login ---------- */
+function step(two){G('f1').hidden=two;G('f2').hidden=!two}
+function sendCode(z){
+  var b=G('send'),r=G('re');b.disabled=r.disabled=true;msg('le');
+  return call('/login/start',{zid:z}).then(function(d){
+    zid=z;
+    G('sent').innerHTML='We\'ve sent a code to <b>'+esc(d.to||email())+'</b>. It works for '+esc(d.validMinutes||15)+' minutes.';
+    G('mock').hidden=!d.mockCode;if(d.mockCode)G('mock').textContent='Test mode, no email sent. Your code is '+d.mockCode;
+    G('code').value='';step(true);G('code').focus();
+  }).catch(function(e){msg('le',e)}).then(function(){b.disabled=r.disabled=false})}
+G('f1').onsubmit=function(ev){ev.preventDefault();
+  var z=G('z').value.trim().replace(/^z/i,'');
+  if(!/^\d{7}$/.test(z)){msg('le','That doesn\'t look like a zID. Pop in the 7 digits, e.g. 5123456.');return}
+  sendCode(z)};
+G('re').onclick=function(){sendCode(zid)};
+G('back').onclick=function(){step(false);msg('le');G('z').focus()};
+G('f2').onsubmit=function(ev){ev.preventDefault();
+  var c=G('code').value.replace(/\D/g,''),b=G('ok');msg('le');
+  if(c.length!==6){msg('le','Enter the 6-digit code from your email.');return}
+  b.disabled=true;
+  call('/login/verify',{zid:zid,code:c}).then(function(d){
+    token=d.token;clearTimeout(timer);
+    timer=setTimeout(function(){if(token)end(ENDED)},(d.expiresIn||1800)*1000);
+    G('code').value='';G('z').value='';step(false);G('login').hidden=true;
+    G('me').hidden=false;G('me').innerHTML=LOAD;
+    loadMe();load();
+  }).catch(function(e){
+    if(e.status===401)msg('le','That code doesn\'t match. Double-check the 6 digits in your email and try again.');
+    else if(e.status===410)msg('le','That code has expired or has already been used. Hit "Send a new code" for a fresh one.');
+    else msg('le',e);
+  }).then(function(){b.disabled=false})};
+
+/* Back to the login screen: the Log out button, any 401 with loggedOut, or the 30-minute timer. */
+function end(text){
+  token=null;me=null;pick=null;clearTimeout(timer);
+  G('me').hidden=G('c').hidden=G('d').hidden=true;G('me').innerHTML='';
+  step(false);G('login').hidden=false;msg('le',text);
+  load();
+}
+function logout(){var t=token;
+  call('/logout',{},true).catch(function(){}).then(function(){if(t===token||!token)end('You\'re logged out. See you next time!')});
+  token=null}
+
+/* ---------- Points and Clubs ---------- */
+function loadMe(){
+  return call('/me',null,true).then(function(p){me=p;drawMe()}).catch(function(e){if(!e.ended)G('me').innerHTML='<div class="r7-top"><span></span><button class="r7-go lt sm" type="button" data-out>Log out</button></div><p class="r7-err">'+(e.down?DOWN:esc(e.message))+'</p>'})}
+function earnLink(t){return /^https?:/.test(EARN_URL)?'<a href="'+esc(EARN_URL)+'" target="_top">'+t+'</a>':t}
+function drawMe(){
+  var p=me,h='<div class="r7-top"><p class="r7-hi">'+(p.inProgram?'Hi '+esc(p.firstName)+'!':'Hi there!')+'</p><button class="r7-go lt sm" type="button" data-out>Log out</button></div>';
+  if(!p.inProgram){
+    h+='<div class="r7-box" style="margin:0"><p class="r7-lb">No points yet, but that\'s about to change!</p><p class="r7-p" style="margin-top:4px">Points land after your first Club event, training or volunteer shift. '+earnLink('Check out the earn board')+' to see what\'s on and how many points each one is worth.</p></div>';
+    G('me').innerHTML=h;return}
+  var lo=0;TIERS.forEach(function(t){if(p.earned>=t)lo=t});
+  var nt=p.nextTier,pc=nt?Math.max(0,Math.min(100,Math.round((p.earned-lo)/(nt.at-lo)*100))):100,cl=p.clubs||[];
+  h+='<div class="r7-two'+(cl.length?'':' one')+'"><div>';
+  h+='<div class="r7-tot"><span>Points to spend</span><b>'+n(p.balance)+'<small> / '+n(p.cap)+'</small></b></div>';
+  if(p.balance>=p.cap)h+='<p class="r7-hint">You\'ve hit the '+n(p.cap)+' point cap! Treat yourself in the store below so new points don\'t go to waste. Points over the cap still count towards your tier.</p>';
+  h+='<div class="r7-box"><div class="r7-li" style="padding-top:0"><span>Your tier</span><b class="r7-pill">'+esc(p.tier==='None'?'Not yet':p.tier)+'</b></div>';
+  h+='<div class="r7-bar" role="progressbar" aria-label="Progress to your next tier" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div>';
+  h+='<p class="r7-hint">'+(nt?'<b>'+n(nt.toGo)+'</b> more point'+(nt.toGo===1?'':'s')+' to '+esc(nt.name)+' tier. You\'ve got this!':'You\'ve reached '+esc(p.tier)+', the top tier. Absolute legend!')+'</p></div>';
+  h+='<div class="r7-li"><span>Club points earned</span><b>'+n(p.clubPoints)+'</b></div><div class="r7-li"><span>Volunteer points earned</span><b>'+n(p.volunteerPoints)+'</b></div><div class="r7-li"><span>Total earned</span><b>'+n(p.earned)+'</b></div></div>';
+  if(cl.length){h+='<div><span class="r7-h">Your Club'+(cl.length>1?'s':'')+'</span>';
+    cl.forEach(function(c){h+='<div class="r7-box" style="margin:0 0 12px"><p class="r7-cn">'+esc(c.name)+'</p><div class="r7-li"><span>Club points to spend</span><b>'+n(c.balance)+' / '+n(c.cap)+'</b></div><div class="r7-li"><span>Total earned</span><b>'+n(c.earned)+'</b></div>'+(c.balance>=c.cap?'<p class="r7-hint">Your Club is at the cap! Spend some points so new ones don\'t go to waste.</p>':'')+'</div>'});
+    h+='</div>'}
+  G('me').innerHTML=h+'</div>';
+}
+G('me').onclick=function(ev){if(ev.target.closest('[data-out]'))logout()};
+
+/* ---------- Store ---------- */
+function load(){
+  G('l').innerHTML=SKEL;G('l').setAttribute('aria-busy','true');
+  return call('/store',null,!!token).then(function(d){
+    st=d;st.clubs=d.clubs||[];st.open=d.open!==false;
+    if(!st.open&&pick)close();
+    st.items=(d.items||[]).slice().sort(function(a,b){return(b.featured-a.featured)||(a.points-b.points)});
+    draw();
+  }).catch(function(e){if(e.ended)return;G('l').removeAttribute('aria-busy');G('l').innerHTML='';G('n').innerHTML=e.down?DOWN:esc(e.message)});
+}
+function best(){return st.clubs.slice().sort(function(a,b){return b.balance-a.balance})[0]}
+function state(i){
+  if(i.soldOut)return{c:'off',sub:'Sold out for now. Check back soon!',go:0};
+  if(!st.open)return{c:'vw',sub:'Redeeming is paused for now.',go:0};
+  if(i.store==='Club'){
+    if(!token)return{c:'vw',sub:'Club execs: log in to redeem with your Club\'s points.',go:0};
+    if(!st.clubs.length)return{c:'vw',sub:'Redeemed by Club execs with Club points.',go:0};
+    var ok=st.clubs.filter(function(c){return c.balance>=i.points}),b=best();
+    if(!ok.length)return{c:'off',sub:(st.clubs.length>1?'Your Clubs need ':esc(b.name)+' needs ')+pts(i.points-b.balance)+' more to go',go:0};
+    return{c:'ok',sub:st.clubs.length>1?(ok.length===st.clubs.length?'Any of your Clubs can grab this!':ok.length+' of your Clubs can grab this!'):'Your Club can grab this!',go:1};
+  }
+  if(!token)return{c:'vw',sub:'Log in above to grab this.',go:0};
+  if(st.balance==null)return{c:'off',sub:'Earn your first points to start grabbing rewards!',go:0};
+  if(i.tierLocked)return{c:'off',sub:'Unlocks at '+esc(i.tierRequired)+' tier. Keep earning!',go:0};
+  if(!i.affordable)return{c:'off',sub:n(i.toGo)+' more point'+(i.toGo===1?'':'s')+' to go',go:0};
+  return{c:'ok',sub:'You can grab this!',go:1};
+}
+function draw(){
+  var has={};st.items.forEach(function(i){has[i.store]=1});
+  var tabs=[['Individual','For you'],['Club','For your Club']].filter(function(t){return has[t[0]]});
+  if(tabs.length&&!has[tab])tab=tabs[0][0];
+  G('tabs').innerHTML=tabs.length>1?tabs.map(function(t){return'<button type="button" class="r7-k'+(tab===t[0]?' dk':'')+'" data-t="'+t[0]+'" aria-pressed="'+(tab===t[0])+'">'+t[1]+'</button>'}).join(''):'';
+  var pr='';
+  if(!st.open)pr='<p class="r7-note" role="status"><span>'+esc(CLOSED)+'</span></p>';
+  else if(!token)pr='<p class="r7-note"><span>You\'re browsing. Log in to see what you can grab and redeem it in a couple of clicks.</span><button class="r7-go sm" type="button" id="r7-lg">Log in to redeem</button></p>';
+  else if(tab==='Club'&&!st.clubs.length)pr='<p class="r7-note"><span>'+esc(CLUB_HOW)+'</span></p>';
+  G('pr').innerHTML=pr;
+  var list=st.items.filter(function(i){return i.store===tab}),h='',ok=0;
+  list.forEach(function(i,x){var s=state(i),t='';if(s.c==='ok')ok++;
+    if(i.featured)t+='<span class="r7-tag f">Featured</span>';
+    if(i.tierRequired&&i.tierRequired!=='None')t+='<span class="r7-tag'+(i.tierLocked?' d':'')+'">'+(i.tierLocked?'Locked: ':'')+esc(i.tierRequired)+' tier</span>';
+    if(i.soldOut)t+='<span class="r7-tag d">Sold out</span>';else if(i.lowStock)t+='<span class="r7-tag w">Low stock</span>';
+    h+='<li class="r7-a" style="animation-delay:'+(x%24)*30+'ms"><button type="button" class="r7-it '+s.c+(pick&&pick.id===i.id?' sel':'')+'" data-id="'+esc(i.id)+'" aria-disabled="'+!s.go+'">'+(t?'<span class="r7-tags">'+t+'</span>':'')+'<span class="r7-nm">'+esc(i.name)+'</span><span class="r7-cost">'+n(i.points)+' pts</span>'+(i.leftAtThisPrice&&!i.soldOut?'<span class="r7-sub"><b>'+n(i.leftAtThisPrice)+'</b> left at this price</span>':'')+'<span class="r7-sub">'+s.sub+'</span></button></li>'});
+  G('n').innerHTML=!list.length?'':st.open&&token&&(tab==='Individual'?st.balance!=null:st.clubs.length)?(ok?'<b>'+ok+'</b> reward'+(ok===1?'':'s')+' you can grab right now':'Nothing in reach just yet. Every activity gets you closer!'):'<b>'+list.length+'</b> reward'+(list.length===1?'':'s');
+  G('l').removeAttribute('aria-busy');
+  G('l').innerHTML=list.length?h:'<li class="r7-n">The store is restocking. Check back soon!</li>';
+}
+G('tabs').onclick=function(ev){var b=ev.target.closest('[data-t]');if(!b)return;tab=b.getAttribute('data-t');draw()};
+G('pr').onclick=function(ev){if(!ev.target.closest('#r7-lg'))return;G('login').scrollIntoView({behavior:'smooth',block:'start'});(G('f1').hidden?G('code'):G('z')).focus()};
+
+/* ---------- Redeem: one confirm step, they're already verified ---------- */
+function club(){var id=G('cc').value;return st.clubs.filter(function(c){return c.id===id})[0]}
+function fill(){
+  var isClub=pick.store==='Club',bal=isClub?club().balance:st.balance,left=bal-pick.points;
+  G('cl').textContent=isClub?(club().name+' points left after'):'Points left after';
+  G('ca').textContent=n(left)+' pts';
+  G('buy').disabled=left<0;msg('ce',left<0?esc(club().name)+' needs '+pts(-left)+' more for this one. Pick another Club?':'');
+  G('cf').innerHTML=isClub?esc(CLUB_NEXT):next(pick.fulfilment);
+}
+G('l').onclick=function(ev){var b=ev.target.closest('[data-id]');if(!b||b.getAttribute('aria-disabled')==='true')return;
+  pick=st.items.filter(function(i){return String(i.id)===b.getAttribute('data-id')})[0];if(!pick)return;draw();
+  G('cn').textContent=pick.name;G('cp').textContent=n(pick.points)+' pts';
+  var isClub=pick.store==='Club',cs=st.clubs.slice();
+  if(isClub){var first=cs.filter(function(c){return c.balance>=pick.points})[0]||cs[0];
+    G('cc').innerHTML=cs.map(function(c){return'<option value="'+esc(c.id)+'"'+(c===first?' selected':'')+'>'+esc(c.name)+' ('+n(c.balance)+' pts)</option>'}).join('')}
+  G('cw').hidden=!(isClub&&cs.length>1);
+  fill();G('d').hidden=true;G('c').hidden=false;
+  G('c').scrollIntoView({behavior:'smooth',block:'start'});
+};
+G('cc').onchange=fill;
+function close(){pick=null;G('c').hidden=true;if(st)draw()}
+G('x').onclick=close;
+G('buy').onclick=function(){var b=G('buy'),it=pick,body={rewardId:it.id};msg('ce');
+  if(it.store==='Club')body.clubId=G('cc').value;
+  b.disabled=true;
+  call('/redeem',body,true).then(function(r){
+    G('dr').textContent=r.reward;G('di').textContent=r.redemptionId;
+    if(r.clubId){G('dk').textContent=r.clubName+' points left';G('dl').textContent=n(r.clubBalanceAfter);
+      G('dn').innerHTML=(r.receiptTo?'We\'ve emailed a receipt to <b>'+esc(r.receiptTo)+'</b>. ':esc(NO_CLUB_EMAIL)+' ')+esc(CLUB_NEXT)}
+    else{G('dk').textContent='Points left';G('dl').textContent=n(r.balanceAfter);G('dn').innerHTML=next(r.fulfilment)}
+    pick=null;G('c').hidden=true;G('d').hidden=false;G('d').scrollIntoView({behavior:'smooth',block:'start'});
+    loadMe();load();
+  }).catch(function(e){if(e.ended)return;
+    if(e.closed){st.open=false;close();G('pr').scrollIntoView({behavior:'smooth',block:'start'});return}
+    msg('ce',e)}).then(function(){b.disabled=false})};
+G('again').onclick=function(){G('d').hidden=true;G('tabs').scrollIntoView({behavior:'smooth',block:'start'})};
+load();
+})();
+</script>
+<script>
+/* Auto-height for the Arc site's Rubric Embed module. Same footer as every hosted embed (see the arc-website-embed skill). */
+(function(){var el=document.querySelector('.r7'),last=0,t0=Date.now();function send(force){var h=Math.ceil(el.getBoundingClientRect().bottom+scrollY)+40;if(h!==last||force===true){last=h;[location.href,location.href.replace(/\/$/,'')].forEach(function(u){parent.postMessage({type:'resize-iframe',height:h,iframe_src:u},'*')})}}
+try{new ResizeObserver(send).observe(el)}catch(e){}
+new MutationObserver(function(){setTimeout(send,30)}).observe(el,{childList:true,subtree:true,attributes:true,characterData:true});
+addEventListener('load',send);document.addEventListener('load',send,true);setInterval(function(){send(Date.now()-t0<20000)},700);send()})();
+</script>
+</body>
+</html>
