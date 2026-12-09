@@ -75,6 +75,11 @@ html,body{margin:0;padding:0 16px;background:transparent}
 .r7-it.off .r7-nm,.r7-it.off .r7-cost,.r7-it.off .r7-sub{color:var(--m)}
 .r7-it.sel{box-shadow:inset 0 0 0 2px var(--g),0 0 0 4px var(--g40)}
 .r7-tags{display:flex;flex-wrap:wrap;gap:6px}
+.r7-lg{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#E4F2D9;color:var(--k);font-size:12px;font-weight:700;object-fit:cover;overflow:hidden}
+.r7-lg[hidden]{display:none}
+.r7-cn{display:flex;align-items:center;gap:10px}
+.r7-im{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--egg)}
+.r7-it.off .r7-im{opacity:.6}
 .r7-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:20px;background:var(--egg);border:1px solid var(--k)}
 .r7-tag.f{background:var(--g);border-color:var(--g)}
 .r7-tag.w{background:#FFD100;border-color:#FFD100}
@@ -170,6 +175,7 @@ var CLUB_HOW='Club rewards are paid for with Club points and redeemed by your Cl
 var token=null,zid='',me=null,st=null,tab='Individual',pick=null,timer=0,SKEL=G('l').innerHTML;
 var LOAD='<div class="r7-zr"><i class="r7-z r7-zm"></i><i class="r7-z r7-zv"></i></div><i class="r7-z r7-zg"></i><span class="r7-sr" role="status">Loading your points...</span>';
 function G(i){return document.getElementById('r7-'+i)}
+function logo(u,nm){var ok=/^https:\/\//.test(u||''),i=esc(String(nm||'').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()),s='<span class="r7-lg" aria-hidden="true"'+(ok?' hidden':'')+'>'+i+'</span>';return ok?'<img class="r7-lg" src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">'+s:s}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function n(v){return Number(v||0).toLocaleString('en-AU')}
 function pts(v){return n(v)+' point'+(v===1?'':'s')}
@@ -250,7 +256,7 @@ function drawMe(){
   h+='<p class="r7-hint">'+(nt?'<b>'+n(nt.toGo)+'</b> more point'+(nt.toGo===1?'':'s')+' to '+esc(nt.name)+' tier. You\'ve got this!':'You\'ve reached '+esc(p.tier)+', the top tier. Absolute legend!')+'</p></div>';
   h+='<div class="r7-li"><span>Club points earned</span><b>'+n(p.clubPoints)+'</b></div><div class="r7-li"><span>Volunteer points earned</span><b>'+n(p.volunteerPoints)+'</b></div><div class="r7-li"><span>Total earned</span><b>'+n(p.earned)+'</b></div></div>';
   if(cl.length){h+='<div><span class="r7-h">Your Club'+(cl.length>1?'s':'')+'</span>';
-    cl.forEach(function(c){h+='<div class="r7-box" style="margin:0 0 12px"><p class="r7-cn">'+esc(c.name)+'</p><div class="r7-li"><span>Club points to spend</span><b>'+n(c.balance)+' / '+n(c.cap)+'</b></div><div class="r7-li"><span>Total earned</span><b>'+n(c.earned)+'</b></div>'+(c.balance>=c.cap?'<p class="r7-hint">Your Club is at the cap! Spend some points so new ones don\'t go to waste.</p>':'')+'</div>'});
+    cl.forEach(function(c){h+='<div class="r7-box" style="margin:0 0 12px"><p class="r7-cn">'+logo(c.logo,c.name)+'<span>'+esc(c.name)+'</span></p><div class="r7-li"><span>Club points to spend</span><b>'+n(c.balance)+' / '+n(c.cap)+'</b></div><div class="r7-li"><span>Total earned</span><b>'+n(c.earned)+'</b></div>'+(c.balance>=c.cap?'<p class="r7-hint">Your Club is at the cap! Spend some points so new ones don\'t go to waste.</p>':'')+'</div>'});
     h+='</div>'}
   G('me').innerHTML=h+'</div>';
 }
@@ -298,7 +304,7 @@ function draw(){
     if(i.featured)t+='<span class="r7-tag f">Featured</span>';
     if(i.tierRequired&&i.tierRequired!=='None')t+='<span class="r7-tag'+(i.tierLocked?' d':'')+'">'+(i.tierLocked?'Locked: ':'')+esc(i.tierRequired)+' tier</span>';
     if(i.soldOut)t+='<span class="r7-tag d">Sold out</span>';else if(i.lowStock)t+='<span class="r7-tag w">Low stock</span>';
-    h+='<li class="r7-a" style="animation-delay:'+(x%24)*30+'ms"><button type="button" class="r7-it '+s.c+(pick&&pick.id===i.id?' sel':'')+'" data-id="'+esc(i.id)+'" aria-disabled="'+!s.go+'">'+(t?'<span class="r7-tags">'+t+'</span>':'')+'<span class="r7-nm">'+esc(i.name)+'</span><span class="r7-cost">'+n(i.points)+' pts</span>'+(i.leftAtThisPrice&&!i.soldOut?'<span class="r7-sub"><b>'+n(i.leftAtThisPrice)+'</b> left at this price</span>':'')+'<span class="r7-sub">'+s.sub+'</span></button></li>'});
+    h+='<li class="r7-a" style="animation-delay:'+(x%24)*30+'ms"><button type="button" class="r7-it '+s.c+(pick&&pick.id===i.id?' sel':'')+'" data-id="'+esc(i.id)+'" aria-disabled="'+!s.go+'">'+(/^https:\/\//.test(i.image||'')?'<img class="r7-im" src="'+esc(i.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(t?'<span class="r7-tags">'+t+'</span>':'')+'<span class="r7-nm">'+esc(i.name)+'</span><span class="r7-cost">'+n(i.points)+' pts</span>'+(i.leftAtThisPrice&&!i.soldOut?'<span class="r7-sub"><b>'+n(i.leftAtThisPrice)+'</b> left at this price</span>':'')+'<span class="r7-sub">'+s.sub+'</span></button></li>'});
   G('n').innerHTML=!list.length?'':st.open&&token&&(tab==='Individual'?st.balance!=null:st.clubs.length)?(ok?'<b>'+ok+'</b> reward'+(ok===1?'':'s')+' you can grab right now':'Nothing in reach just yet. Every activity gets you closer!'):'<b>'+list.length+'</b> reward'+(list.length===1?'':'s');
   G('l').removeAttribute('aria-busy');
   G('l').innerHTML=list.length?h:'<li class="r7-n">The store is restocking. Check back soon!</li>';
