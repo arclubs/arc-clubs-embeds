@@ -14,4 +14,4 @@ Most club logos already come from Rubric (`lists/set_club_logos.js` in the code 
 Logos show in a circle, so keep the mark in the middle with some space around it.
 A blank or broken URL shows the initials (logos) or nothing (product images).
 
-No student photos or personal details in this folder. It is public.
+Everything in this folder is public.
