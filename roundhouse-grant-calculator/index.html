@@ -311,6 +311,7 @@ function cap(v){return v?v.toLocaleString('en-AU')+' people':'capacity TBC'}
 function groups(){var g=[];D.venues.forEach(function(v){if(g.indexOf(v.group)<0)g.push(v.group)});return g}
 function inGroup(g){return D.venues.filter(function(v){return v.group===g})}
 function styles(){var s=[];D.catering.forEach(function(c){if(s.indexOf(c.style)<0)s.push(c.style)});return s}
+function qmin(n){var c=item(n);return c&&!c.perAttendee?c.minimum||1:0}
 function item(n){for(var i=0;i<D.catering.length;i++)if(D.catering[i].name===n)return D.catering[i]}
 function extra(n){var x=D.extras||[];for(var i=0;i<x.length;i++)if(x[i].name===n)return x[i]}
 function clock(h){h=Number(h);var m=Math.round((h%1)*60),hh=Math.floor(h)%24;return (hh%12||12)+(m?':'+(m<10?'0':'')+m:'')+(hh<12?'am':'pm')}
@@ -425,7 +426,7 @@ function lines(){var st=styles(),one=ST.lines.length===1;
   G('lines').innerHTML=ST.lines.map(function(l,i){var c=item(l.item),its=D.catering.filter(function(x){return x.style===l.style});
    return '<div class="rhg-line" data-i="'+i+'"><div class="rhg-f"><label class="rhg-lb" for="rhg-ls'+i+'">Food style '+(i+1)+'</label><div class="rhg-sel"><select id="rhg-ls'+i+'" data-k="style">'+opt('','Choose a style',l.style)+st.map(function(x){return opt(x,x,l.style)}).join('')+'</select></div></div>'+
    '<div class="rhg-f"><label class="rhg-lb" for="rhg-li'+i+'">Menu item'+(c?' <span class="rhg-hint">'+hx(c.price)+' per '+esc(c.unit)+' · min '+c.minimum+'</span>':'')+'</label><div class="rhg-sel"><select id="rhg-li'+i+'" data-k="item"'+(l.style?'':' disabled')+'>'+opt('',l.style?'Choose an item':'Choose a style first',l.item)+its.map(function(x){return opt(x.name,x.name+' · '+hx(x.price),l.item)}).join('')+'</select></div></div>'+
-   '<div class="rhg-f rhg-q"><label class="rhg-lb" for="rhg-lq'+i+'">'+(c&&c.perAttendee?'Attendees':'Quantity')+'</label><input class="rhg-in" id="rhg-lq'+i+'" data-k="qty" type="number" min="0" max="10000" inputmode="numeric" value="'+(c&&c.perAttendee?ST.att:l.qty)+'"'+(!c||c.perAttendee?' disabled':'')+'></div>'+
+   '<div class="rhg-f rhg-q"><label class="rhg-lb" for="rhg-lq'+i+'">'+(c&&c.perAttendee?'Attendees':'Quantity')+'</label><input class="rhg-in" id="rhg-lq'+i+'" data-k="qty" type="number" min="'+(c&&!c.perAttendee?c.minimum||1:0)+'" max="10000" inputmode="numeric" value="'+(c&&c.perAttendee?ST.att:l.qty)+'"'+(!c||c.perAttendee?' disabled':'')+'></div>'+
    '<button type="button" class="rhg-x" data-k="del" aria-label="Remove catering item '+(i+1)+'"'+(one?' disabled':'')+'>×</button>'+
    (c&&c.description?'<p class="rhg-desc">'+esc(c.description)+'</p>':'')+'</div>'}).join('')}
 
@@ -474,17 +475,18 @@ function draw(){var s=ST,r=calc(s),nb=r.notice,st=s.name||'Your event';
 
 var root=G('app');
 root.addEventListener('input',function(e){var t=e.target,ln=t.closest('.rhg-line');
-  if(ln&&t.getAttribute('data-k')==='qty'){ST.lines[+ln.getAttribute('data-i')].qty=num(t.value)}
+  if(ln&&t.getAttribute('data-k')==='qty'){var q=ST.lines[+ln.getAttribute('data-i')];q.qty=Math.max(qmin(q.item),num(t.value))}
   else if(ln&&t.getAttribute('data-k')==='xqty'){ST.items[+ln.getAttribute('data-x')].qty=num(t.value)}
   else if(t.hasAttribute('data-e')){var x=ST.extras[+t.getAttribute('data-e')];if(t.getAttribute('data-k')==='label')x.label=t.value;else x.cost=num(t.value)}
   else read();
   if(t.id==='rhg-att')[].forEach.call(G('lines').querySelectorAll('input[disabled]'),function(q){var c=item(ST.lines[+q.closest('.rhg-line').getAttribute('data-i')].item);if(c)q.value=ST.att});
   draw()});
 root.addEventListener('change',function(e){var t=e.target,ln=t.closest('.rhg-line'),k=t.getAttribute('data-k');
+  if(ln&&k==='qty'){var m=qmin(ST.lines[+ln.getAttribute('data-i')].item);if(t.value===''||num(t.value)<m)t.value=m}
   if(t.tagName==='INPUT'&&t.type!=='checkbox')return;
   if(t.id==='rhg-grp'){ST.group=t.value;ST.venue=inGroup(t.value)[0].name;cfg()}
   else if(ln&&k==='style'){ST.lines[+ln.getAttribute('data-i')]={style:t.value,item:'',qty:0};lines()}
-  else if(ln&&k==='item'){ST.lines[+ln.getAttribute('data-i')].item=t.value;lines()}
+  else if(ln&&k==='item'){var q=ST.lines[+ln.getAttribute('data-i')];q.item=t.value;q.qty=Math.max(qmin(t.value),q.qty||0);lines()}
   else if(ln&&k==='xitem'){var it=ST.items[+ln.getAttribute('data-x')];it.item=t.value;if(t.value&&!it.qty)it.qty=1;xlines()}
   read();draw()});
 root.addEventListener('click',function(e){var t=e.target,ln=t.closest('.rhg-line');
