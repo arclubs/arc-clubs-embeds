@@ -129,12 +129,11 @@ body{padding:0 16px}
 
   <div class="ow-grid">
     <section class="ow-card" id="ow-club" aria-live="polite">
-      <div class="ow-empty"><p><b>See your O-Week details</b>Search for your Club to see your days, power and when details lock.</p></div>
+      <div class="ow-empty"><p>Search for your Club to see your stall details</p></div>
     </section>
     <section class="ow-card ow-map" id="ow-map">
       <img class="ow-stk ow-s2" aria-hidden="true" alt="" src="https://cdn.sanity.io/images/n0r2xokl/production/4828db6d4e97846d5a4f666645c70519e34e5f5a-310x338.png?w=200" onerror="this.remove()">
       <b>Stall map<br>coming soon</b>
-      <p>Once stall numbers are locked in, your exact spot will show up right here.</p>
     </section>
   </div>
   <p class="ow-upd" id="ow-upd"></p>
@@ -242,7 +241,7 @@ body{padding:0 16px}
       box.setAttribute('data-k', key);
       box.innerHTML = key==='open'
         ? '<p class="ow-ll">Details lock in</p><div class="ow-cd" role="timer" aria-live="off" id="ow-cd"></div>'+
-          '<p class="ow-lt">Need to change your days, power or space request? Contact '+esc(name)+' before <b>'+esc(fmtDate(D.lock,true))+'</b>. After that, changes may cost your Club its bond.</p>'+
+          '<p class="ow-lt">Need to change your days, power or space request? Contact '+esc(name)+' before <b>'+esc(fmtDate(D.lock,true))+'</b>. Changes may cost your Club its bond if changed late.</p>'+
           '<a class="ow-btn" id="ow-mail" href="#">Contact '+esc(name)+' to change details</a>'
         : '<p class="ow-ll">Details are locked</p><p class="ow-lt">Details locked on <b>'+esc(fmtDate(D.lock,true))+'</b>. You can still ask for a change, but it may cost your Club its bond.</p>'+
           '<a class="ow-btn" id="ow-mail" href="#">Contact '+esc(name)+' about a change</a>';
